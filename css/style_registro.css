@@ -1,0 +1,446 @@
+/* ==================== ESTILOS ADICIONAIS DO REGISTRO ==================== */
+
+/* ==================== AJUSTE DO CONTAINER PARA REGISTRO ==================== */
+.principal {
+  margin-bottom: 150px;
+}
+
+.login-card {
+  padding: 25px;
+}
+
+.login-card h2 {
+  font-size: 22px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  color: #666;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ==================== ESTILIZAÇÃO DO LABEL ==================== */
+.form-label {
+  display: block;
+  color: #aaa;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  text-align: left;
+  transition: color 0.3s ease;
+  letter-spacing: 0.3px;
+}
+
+/* ==================== CAMPOS DO FORMULÁRIO ==================== */
+.input-group {
+  position: relative;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.icon-input {
+  position: absolute;
+  left: 15px;
+  color: #999;
+  font-size: 16px;
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+
+.input-wrapper.focused .icon-input {
+  color: #ff5722;
+  transform: scale(1.1);
+}
+
+.form-input {
+  width: 100%;
+  padding: 14px 20px 14px 45px;
+  border: 2px solid #e1e1e1;
+  border-radius: 16px;
+  font-size: 16px;
+  background: #fff;
+  transition: all 0.3s ease;
+  color: #333;
+  outline: none;
+  font-family: "Poppins", sans-serif;
+}
+
+.form-input::placeholder {
+  color: #aaa;
+  transition: all 0.3s ease;
+}
+
+.form-input:focus {
+  border-color: #ff5722;
+  box-shadow: 0 0 0 4px rgba(255, 87, 34, 0.1);
+  transform: translateY(-2px);
+}
+
+.form-input:focus::placeholder {
+  opacity: 0.6;
+}
+
+/* Campos com Erro */
+.form-input.input-error {
+  border-color: #f44336 !important;
+  background-color: rgba(244, 67, 54, 0.05);
+}
+
+.form-input.input-error:focus {
+  box-shadow: 0 0 0 4px rgba(244, 67, 54, 0.1) !important;
+}
+
+/* Mensagens de Erro */
+.form-error {
+  display: block;
+  color: #f44336;
+  font-size: 12px;
+  font-weight: 500;
+  margin-top: 6px;
+  min-height: 18px;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Toggle password */
+.toggle-password {
+  position: absolute;
+  right: 15px;
+  color: #999;
+  cursor: pointer;
+  font-size: 16px;
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+
+.toggle-password:hover {
+  color: #ff5722;
+}
+
+/* ==================== ALERTAS DE NOTIFICAÇÃO ==================== */
+.alert {
+  border: none;
+  border-radius: 16px;
+  padding: 15px 20px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  animation: slideDown 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.alert-success {
+  background-color: rgba(76, 175, 80, 0.1);
+  color: #2e7d32;
+  border-left: 4px solid #4caf50;
+}
+
+.alert-danger {
+  background-color: rgba(244, 67, 54, 0.1);
+  color: #c62828;
+  border-left: 4px solid #f44336;
+}
+
+.alert-warning {
+  background-color: rgba(255, 152, 0, 0.1);
+  color: #e65100;
+  border-left: 4px solid #ff9800;
+}
+
+.alert-info {
+  background-color: rgba(33, 150, 243, 0.1);
+  color: #1565c0;
+  border-left: 4px solid #2196f3;
+}
+
+.btn-close {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: #999;
+  padding: 0;
+  margin-left: auto;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-close:hover {
+  color: #333;
+}
+
+/* ==================== DIVIDER ==================== */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e1e1e1;
+}
+
+.divider span {
+  color: #999;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ==================== BOTÕES ==================== */
+
+/* Botão Criar Conta */
+.btn-login {
+  background: linear-gradient(135deg, #ff5722, #ff8a50);
+  color: white;
+  border: none;
+  padding: 16px 24px;
+  border-radius: 16px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 8px 20px rgba(255, 87, 34, 0.3);
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+.btn-login::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: all 0.6s ease;
+}
+
+.btn-login:hover::before {
+  left: 100%;
+}
+
+.btn-login:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(255, 87, 34, 0.4);
+}
+
+.btn-login:active {
+  transform: translateY(-1px);
+}
+
+/* Botão Voltar ao Login */
+.btn-register {
+  background: transparent;
+  color: #ff5722;
+  border: 2px solid #ff5722;
+  padding: 14px 24px;
+  border-radius: 16px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.btn-register:hover {
+  background: #ff5722;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 87, 34, 0.2);
+}
+
+/* Botão de Registro (Legacy - Se usar) */
+.btn-register-submit {
+  background: linear-gradient(135deg, #ff5722, #ff8a50);
+  color: white;
+  border: none;
+  padding: 16px 24px;
+  border-radius: 16px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 8px 20px rgba(255, 87, 34, 0.3);
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+.btn-register-submit::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: all 0.6s ease;
+}
+
+.btn-register-submit:hover:not(:disabled)::before {
+  left: 100%;
+}
+
+.btn-register-submit:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(255, 87, 34, 0.4);
+}
+
+.btn-register-submit:active:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn-register-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Efeito de Loading (Spinner) */
+.fa-spinner {
+  display: inline-block;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==================== RESPONSIVIDADE ==================== */
+@media (max-width: 480px) {
+  .principal {
+    margin-bottom: 70px;
+  }
+
+  .login-card {
+    padding: 20px;
+  }
+
+  .login-card h2 {
+    font-size: 20px;
+    margin-bottom: 5px;
+  }
+
+  .subtitle {
+    font-size: 12px;
+    margin-bottom: 18px;
+  }
+
+  .formulario {
+    gap: 14px;
+  }
+
+  .form-label {
+    font-size: 12px;
+    margin-bottom: 8px;
+  }
+
+  .form-input {
+    padding: 13px 18px 13px 40px;
+    font-size: 15px;
+  }
+
+  .form-error {
+    font-size: 11px;
+  }
+
+  .btn-login,
+  .btn-register,
+  .btn-register-submit {
+    padding: 14px 20px;
+    font-size: 15px;
+  }
+
+  .divider {
+    margin: 18px 0;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .principal {
+    margin-bottom: 60px;
+  }
+
+  .login-card {
+    padding: 18px;
+  }
+
+  .login-card h2 {
+    font-size: 18px;
+  }
+
+  .formulario {
+    gap: 12px;
+  }
+
+  .form-input {
+    padding: 12px 16px 12px 38px;
+    font-size: 14px;
+  }
+
+  .btn-login,
+  .btn-register,
+  .btn-register-submit {
+    padding: 12px 18px;
+    font-size: 14px;
+  }
+}

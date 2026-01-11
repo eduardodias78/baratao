@@ -1,0 +1,20 @@
+[2026-01-11 03:01:27] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 03:02:38] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 03:16:31] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 03:17:27] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 03:18:07] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 03:25:51] [WARNING] [API_AUTH] Conexão PDO não encontrada ou inválida. Tentando reconectar.
+[2026-01-11 03:25:51] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 03:25:51] [INFO] [API_AUTH] Conexão PDO restabelecida com sucesso.
+[2026-01-11 03:26:40] [WARNING] [API_AUTH] Conexão PDO não encontrada ou inválida. Tentando reconectar.
+[2026-01-11 03:26:41] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 03:26:41] [INFO] [API_AUTH] Conexão PDO restabelecida com sucesso.
+[2026-01-11 03:28:23] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 03:28:23] [ERROR] [API_AUTH] Erro na API: Token CSRF inválido ou ausente. | {"status_code":403,"ip":"::1","action":"login"}
+[2026-01-11 03:30:05] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 03:30:05] [INFO] [API_AUTH] Sucesso na API: Login realizado com sucesso. | {"status_code":200,"user_id":1,"user_type":"Admin","ip":"::1"}
+[2026-01-11 03:33:17] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 03:33:17] [INFO] [API_AUTH] Sucesso na API: Login realizado com sucesso. | {"status_code":200,"user_id":1,"user_type":"Admin","ip":"::1"}
+[2026-01-11 03:45:18] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 03:45:18] [INFO] [API_AUTH] Sucesso na API: Login realizado com sucesso. | {"status_code":200,"user_id":1,"user_type":"Admin","ip":"::1"}
+[2026-01-11 04:10:39] [INFO] [API_AUTH] Sucesso na API: Login realizado com sucesso. | {"status_code":200,"user_id":1,"user_type":"Admin","ip":"::1"}

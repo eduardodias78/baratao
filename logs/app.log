@@ -1,0 +1,640 @@
+[2026-01-11 03:32:23] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 03:32:33] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 03:32:34] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 03:32:37] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 03:32:39] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 03:32:41] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 03:32:46] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 03:32:49] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 03:32:56] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 03:33:20] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 03:33:31] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 03:41:30] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 03:41:45] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 03:41:49] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 03:45:08] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 03:45:08] [INFO] [APP] PDO reconectado com sucesso na página principal.
+[2026-01-11 03:45:08] [INFO] [APP] Acesso à página principal por usuário autenticado: EDUARDO (ID: 1, Tipo: Admin).
+[2026-01-11 03:45:14] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 03:45:14] [INFO] [APP] PDO reconectado com sucesso na página principal.
+[2026-01-11 03:45:15] [INFO] [APP] Usuário EDUARDO (ID: 1) realizou logout.
+[2026-01-11 03:45:20] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 03:45:20] [INFO] [APP] PDO reconectado com sucesso na página principal.
+[2026-01-11 03:45:21] [INFO] [APP] Acesso à página principal por usuário autenticado: EDUARDO (ID: 1, Tipo: Admin).
+[2026-01-11 03:45:35] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 03:45:35] [INFO] [APP] PDO reconectado com sucesso na página principal.
+[2026-01-11 03:45:35] [INFO] [APP] Acesso à página principal por usuário autenticado: EDUARDO (ID: 1, Tipo: Admin).
+[2026-01-11 03:45:51] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 03:45:51] [INFO] [APP] PDO reconectado com sucesso na página principal.
+[2026-01-11 03:45:51] [INFO] [APP] Acesso à página principal por usuário autenticado: EDUARDO (ID: 1, Tipo: Admin).
+[2026-01-11 03:47:39] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 03:47:39] [WARNING] [HISTORICO_PEDIDOS] Conexão PDO restabelecida.
+[2026-01-11 03:47:39] [ERROR] [HISTORICO_PEDIDOS] Erro ao carregar histórico de pedidos para o usuário ID: 1: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'usuario_id' in 'WHERE'
+[2026-01-11 03:47:52] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 03:47:52] [INFO] [APP] PDO reconectado com sucesso na página principal.
+[2026-01-11 03:47:52] [INFO] [APP] Acesso à página principal por usuário autenticado: EDUARDO (ID: 1, Tipo: Admin).
+[2026-01-11 03:47:55] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 03:47:55] [WARNING] [HISTORICO_PEDIDOS] Conexão PDO restabelecida.
+[2026-01-11 03:47:55] [ERROR] [HISTORICO_PEDIDOS] Erro ao carregar histórico de pedidos para o usuário ID: 1: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'usuario_id' in 'WHERE'
+[2026-01-11 03:49:18] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 03:49:18] [INFO] [APP] PDO reconectado com sucesso na página principal.
+[2026-01-11 03:49:18] [INFO] [APP] Acesso à página principal por usuário autenticado: EDUARDO (ID: 1, Tipo: Admin).
+[2026-01-11 03:51:33] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 03:51:33] [INFO] [HISTORICO_PEDIDOS] Conexão PDO restabelecida.
+[2026-01-11 03:51:33] [INFO] [HISTORICO_PEDIDOS] Usuário EDUARDO (ID: 1, Tipo: Admin) acessou a página de histórico de pedidos.
+[2026-01-11 03:51:51] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 03:51:51] [INFO] [APP] PDO reconectado com sucesso na página principal.
+[2026-01-11 03:51:51] [INFO] [APP] Acesso à página principal por usuário autenticado: EDUARDO (ID: 1, Tipo: Admin).
+[2026-01-11 03:52:41] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 03:52:41] [INFO] [APP] PDO reconectado com sucesso na página principal.
+[2026-01-11 03:52:41] [INFO] [APP] Acesso à página principal por usuário autenticado: EDUARDO (ID: 1, Tipo: Admin).
+[2026-01-11 03:53:18] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 03:53:18] [INFO] [APP] PDO reconectado com sucesso na página principal.
+[2026-01-11 03:53:18] [INFO] [APP] Acesso à página principal por usuário autenticado: EDUARDO (ID: 1, Tipo: Admin).
+[2026-01-11 03:53:51] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 03:53:51] [WARNING] [CARDAPIO] Conexão PDO restabelecida.
+[2026-01-11 03:53:52] [INFO] [CARDAPIO] Usuário EDUARDO (ID: 1, Tipo: Admin) acessou a página do cardápio. IP: ::1
+[2026-01-11 03:59:05] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 03:59:21] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 03:59:28] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 03:59:41] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 03:59:41] [INFO] [APP] PDO reconectado com sucesso na página principal.
+[2026-01-11 03:59:41] [INFO] [APP] Acesso à página principal por usuário autenticado: EDUARDO (ID: 1, Tipo: Admin).
+[2026-01-11 03:59:49] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:02:29] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:02:29] [INFO] [APP] PDO reconectado com sucesso na página principal.
+[2026-01-11 04:02:29] [INFO] [APP] Acesso à página principal por usuário autenticado: EDUARDO (ID: 1, Tipo: Admin).
+[2026-01-11 04:06:20] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:06:20] [INFO] [APP] PDO reconectado com sucesso na página principal.
+[2026-01-11 04:06:20] [INFO] [APP] Acesso à página principal por usuário autenticado: EDUARDO (ID: 1, Tipo: Admin).
+[2026-01-11 04:06:27] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:06:27] [INFO] [APP] PDO reconectado com sucesso na página principal.
+[2026-01-11 04:06:28] [INFO] [APP] Acesso à página principal por usuário autenticado: EDUARDO (ID: 1, Tipo: Admin).
+[2026-01-11 04:06:35] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:06:35] [INFO] [APP] PDO reconectado com sucesso na página principal.
+[2026-01-11 04:06:35] [INFO] [APP] Acesso à página principal por usuário autenticado: EDUARDO (ID: 1, Tipo: Admin).
+[2026-01-11 04:10:25] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:10:29] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:10:30] [INFO] [APP] Acesso à página principal por usuário autenticado: EDUARDO (ID: 1, Tipo: Admin).
+[2026-01-11 04:10:31] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:10:32] [INFO] [APP] Acesso à página principal por usuário autenticado: EDUARDO (ID: 1, Tipo: Admin).
+[2026-01-11 04:10:35] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:10:35] [INFO] [APP] Usuário EDUARDO (ID: 1) realizou logout.
+[2026-01-11 04:10:35] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:10:39] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:10:41] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:10:42] [INFO] [APP] Acesso à página principal por usuário autenticado: EDUARDO (ID: 1, Tipo: Admin).
+[2026-01-11 04:10:49] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:10:49] [INFO] [CARDAPIO] Usuário EDUARDO (ID: 1, Tipo: Admin) acessou a página do cardápio.
+[2026-01-11 04:10:58] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:10:58] [INFO] [APP] Acesso à página principal por usuário autenticado: EDUARDO (ID: 1, Tipo: Admin).
+[2026-01-11 04:11:00] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:11:00] [INFO] [HISTORICO_PEDIDOS] Usuário EDUARDO (ID: 1, Tipo: Admin) acessou a página de histórico de pedidos.
+[2026-01-11 04:11:15] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:11:15] [INFO] [DATABASE] Conexão PDO já está ativa. Reutilizando.
+[2026-01-11 04:11:15] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:11:26] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:11:26] [INFO] [HISTORICO_PEDIDOS] Usuário EDUARDO (ID: 1, Tipo: Admin) acessou a página de histórico de pedidos.
+[2026-01-11 04:11:45] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:11:45] [INFO] [DATABASE] Conexão PDO já está ativa. Reutilizando.
+[2026-01-11 04:11:45] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:11:52] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:11:52] [INFO] [HISTORICO_PEDIDOS] Usuário EDUARDO (ID: 1, Tipo: Admin) acessou a página de histórico de pedidos.
+[2026-01-11 04:11:59] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:11:59] [INFO] [DATABASE] Conexão PDO já está ativa. Reutilizando.
+[2026-01-11 04:11:59] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:19:52] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:19:52] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:23:00] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:23:00] [INFO] [DATABASE] Conexão PDO já está ativa. Reutilizando.
+[2026-01-11 04:23:00] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:23:19] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:23:19] [INFO] [DATABASE] Conexão PDO já está ativa. Reutilizando.
+[2026-01-11 04:23:19] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:23:29] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:23:29] [INFO] [DATABASE] Conexão PDO já está ativa. Reutilizando.
+[2026-01-11 04:23:29] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:23:39] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:23:39] [INFO] [DATABASE] Conexão PDO já está ativa. Reutilizando.
+[2026-01-11 04:23:39] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:28:13] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:28:13] [INFO] [DATABASE] Conexão PDO já está ativa. Reutilizando.
+[2026-01-11 04:28:13] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:29:07] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:29:07] [INFO] [DATABASE] Conexão PDO já está ativa. Reutilizando.
+[2026-01-11 04:29:07] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:29:17] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:29:17] [INFO] [DATABASE] Conexão PDO já está ativa. Reutilizando.
+[2026-01-11 04:29:17] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:33:06] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:33:06] [INFO] [DATABASE] Conexão PDO já está ativa. Reutilizando.
+[2026-01-11 04:33:06] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:33:15] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:33:15] [INFO] [DATABASE] Conexão PDO já está ativa. Reutilizando.
+[2026-01-11 04:33:15] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:35:42] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:35:43] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:36:11] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:36:11] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:36:17] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:36:17] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:36:44] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:36:44] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:39:14] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:39:15] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:41:12] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:41:13] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:43:03] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:43:03] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:47:05] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:47:06] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:49:46] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:49:46] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:49:47] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:49:48] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:49:48] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:49:49] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:49:55] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:49:55] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:49:55] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:49:56] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:50:00] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:50:00] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:50:00] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:50:01] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:50:05] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:50:05] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:50:05] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:50:06] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:50:08] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:50:09] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:50:09] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidoDetalhes"}
+[2026-01-11 04:50:09] [INFO] [FUNCIONARIOS] Detalhes do pedido carregados. | {"user_id":1,"pedido_id":1}
+[2026-01-11 04:50:10] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:50:10] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:50:10] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:50:11] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:50:15] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:50:15] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:50:15] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:50:16] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:50:19] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:50:19] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:50:19] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"updateStatusPedido"}
+[2026-01-11 04:50:19] [INFO] [FUNCIONARIOS] Status do pedido atualizado. | {"user_id":1,"pedido_id":1,"new_status":"confirmado"}
+[2026-01-11 04:50:20] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:50:20] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:50:20] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:50:21] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:50:22] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:50:22] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:50:22] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:50:24] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:50:25] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:50:25] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:50:25] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:50:26] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:50:28] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:50:29] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:50:29] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidoDetalhes"}
+[2026-01-11 04:50:29] [INFO] [FUNCIONARIOS] Detalhes do pedido carregados. | {"user_id":1,"pedido_id":2}
+[2026-01-11 04:50:30] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:50:30] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:50:30] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:50:31] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:50:35] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:50:35] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:50:35] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:50:36] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:50:37] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:50:37] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:50:37] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"updateStatusPedido"}
+[2026-01-11 04:50:37] [INFO] [FUNCIONARIOS] Status do pedido atualizado. | {"user_id":1,"pedido_id":2,"new_status":"em_preparo"}
+[2026-01-11 04:50:38] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:50:38] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:50:38] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:50:40] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:50:40] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:50:41] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:50:41] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:50:42] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:50:45] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:50:45] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:50:45] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:50:46] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:50:47] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:50:47] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:50:47] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidoDetalhes"}
+[2026-01-11 04:50:48] [INFO] [FUNCIONARIOS] Detalhes do pedido carregados. | {"user_id":1,"pedido_id":2}
+[2026-01-11 04:50:50] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:50:50] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:50:50] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:50:51] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:50:53] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:50:54] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:50:54] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"updateStatusPedido"}
+[2026-01-11 04:50:54] [INFO] [FUNCIONARIOS] Status do pedido atualizado. | {"user_id":1,"pedido_id":2,"new_status":"pronto"}
+[2026-01-11 04:50:55] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:50:55] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:50:55] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:50:56] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:50:57] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:50:57] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:50:57] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:50:58] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:51:00] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:51:00] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:51:00] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:51:01] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:51:02] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:51:02] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:51:02] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidoDetalhes"}
+[2026-01-11 04:51:02] [INFO] [FUNCIONARIOS] Detalhes do pedido carregados. | {"user_id":1,"pedido_id":2}
+[2026-01-11 04:51:05] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:51:05] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:51:05] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:51:06] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:51:09] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:51:10] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:51:10] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"updateStatusPedido"}
+[2026-01-11 04:51:10] [INFO] [FUNCIONARIOS] Status do pedido atualizado. | {"user_id":1,"pedido_id":2,"new_status":"entregue"}
+[2026-01-11 04:51:10] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:51:11] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:51:11] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:51:12] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:51:12] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:51:13] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:51:13] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:51:14] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:51:15] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:51:15] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:51:15] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:51:16] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:51:20] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:51:20] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:51:20] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:51:21] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:51:26] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:51:26] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:51:26] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:51:27] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:51:31] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:51:31] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:51:31] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:51:32] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:51:36] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:51:36] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:51:36] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:51:37] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:51:41] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:51:41] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:51:41] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:51:42] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:51:46] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:51:46] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:51:46] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:51:47] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:51:51] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:51:51] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:51:51] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:51:52] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:51:56] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:51:56] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:51:56] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:51:57] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:52:01] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:52:01] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:52:01] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:52:02] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:52:05] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:52:05] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:52:05] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:52:06] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:52:11] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:52:11] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:52:11] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:52:12] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:52:16] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:52:16] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:52:16] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:52:17] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:52:57] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:52:57] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:52:57] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:52:58] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:53:57] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:53:57] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:53:57] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:53:58] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:54:57] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:54:57] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:54:57] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:54:58] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:55:57] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:55:57] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:55:57] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:55:58] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:56:30] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:56:30] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:56:30] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:56:31] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:56:33] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:56:33] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:59:06] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:59:06] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:59:07] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:59:07] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:59:07] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:59:08] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:59:14] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:59:14] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:59:14] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:59:15] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:59:19] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:59:19] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:59:19] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:59:20] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:59:25] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:59:25] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:59:25] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:59:26] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:59:30] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:59:30] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:59:30] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:59:31] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:59:35] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:59:35] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:59:35] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:59:36] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:59:40] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:59:40] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:59:40] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:59:41] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:59:45] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:59:45] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:59:45] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:59:46] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:59:50] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:59:50] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:59:50] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:59:51] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 04:59:55] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 04:59:55] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 04:59:55] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 04:59:56] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:00:00] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:00:00] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:00:00] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:00:01] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:00:05] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:00:05] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:00:05] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:00:06] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:00:10] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:00:10] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:00:10] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:00:11] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:00:15] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:00:15] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:00:15] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:00:16] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:00:57] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:00:57] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:00:57] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:00:58] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:01:01] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:01:01] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:01:01] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:01:02] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:01:03] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:01:03] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:01:04] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:01:04] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:01:04] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:01:05] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:01:06] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:01:06] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:01:06] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:01:08] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:01:13] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:01:14] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:01:14] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:01:15] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:01:18] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:01:19] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:01:19] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:01:20] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:01:23] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:01:24] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:01:24] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:01:25] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:01:26] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:01:26] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:01:27] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:01:27] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:01:27] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:01:28] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:01:34] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:01:34] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:01:34] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:01:35] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:01:40] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:01:40] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:01:40] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:01:41] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:01:45] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:01:45] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:01:45] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:01:46] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:01:50] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:01:50] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:01:50] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:01:51] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:01:55] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:01:55] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:01:55] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:01:56] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:02:00] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:02:00] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:02:00] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:02:01] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:02:05] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:02:05] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:02:05] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:02:06] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:02:10] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:02:10] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:02:10] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:02:11] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:02:15] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:02:15] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:02:15] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:02:16] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:02:20] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:02:20] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:02:20] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:02:21] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:02:25] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:02:25] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:02:25] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:02:26] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:02:30] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:02:30] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:02:30] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:02:31] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:02:35] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:02:35] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:02:35] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:02:36] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:02:57] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:02:57] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:02:57] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:02:58] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:03:35] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:03:35] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:03:35] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:03:36] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:03:37] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:03:37] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:03:38] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:03:38] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:03:38] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:03:40] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:03:45] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:03:45] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:03:45] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:03:47] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:03:50] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:03:50] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:03:50] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:03:52] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:03:55] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:03:55] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:03:55] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:03:57] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:04:00] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:04:00] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:04:00] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:04:02] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:04:02] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:04:02] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:04:03] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:04:03] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:04:03] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:04:05] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:04:10] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:04:11] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:04:11] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:04:12] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:04:15] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:04:16] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:04:16] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:04:17] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:04:18] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:04:18] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:04:18] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidoDetalhes"}
+[2026-01-11 05:04:19] [INFO] [FUNCIONARIOS] Detalhes do pedido carregados. | {"user_id":1,"pedido_id":2}
+[2026-01-11 05:04:20] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:04:21] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:04:21] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:04:22] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:04:25] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:04:26] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:04:26] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:04:27] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:04:30] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:04:31] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:04:31] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:04:32] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:04:35] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:04:36] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:04:36] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:04:37] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:04:40] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:04:41] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:04:41] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:04:42] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:04:46] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:04:46] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:04:46] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:04:47] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:04:50] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:04:51] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:04:51] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:04:52] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:04:56] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:04:56] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:04:56] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:04:57] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:05:00] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:05:01] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:05:01] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:05:02] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:05:05] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:05:06] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:05:06] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:05:07] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:05:10] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:05:11] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:05:11] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:05:12] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:05:16] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:05:16] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:05:16] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:05:17] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:05:20] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:05:21] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:05:21] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:05:22] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:05:25] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:05:26] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:05:26] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:05:27] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:05:31] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:05:31] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:05:31] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:05:32] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:05:36] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:05:36] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:05:36] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:05:37] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:05:41] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:05:41] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:05:41] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:05:42] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:05:46] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:05:46] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:05:46] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:05:47] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:05:51] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:05:51] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:05:51] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:05:52] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:05:56] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:05:56] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:05:56] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:05:57] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:06:01] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:06:01] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:06:01] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:06:02] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:06:06] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:06:06] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:06:06] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:06:07] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:06:11] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:06:11] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:06:11] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:06:12] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:06:16] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:06:16] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:06:16] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:06:17] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:06:21] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:06:21] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:06:21] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:06:22] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
+[2026-01-11 05:06:26] [INFO] [DATABASE] Conexão com o banco de dados estabelecida com sucesso.
+[2026-01-11 05:06:26] [INFO] [FUNCIONARIOS] Acesso concedido ao painel de funcionários. | {"user_id":1,"user_type":"Admin"}
+[2026-01-11 05:06:26] [DEBUG] [FUNCIONARIOS] Requisição API recebida. | {"user_id":1,"action":"getPedidos"}
+[2026-01-11 05:06:27] [INFO] [FUNCIONARIOS] Pedidos carregados. | {"user_id":1,"filter":"todos","page":1}
