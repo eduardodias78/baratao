@@ -95,3 +95,4 @@
 [2026-01-16 11:52:43] [INFO] [API_AUTH] Sucesso na API: Login realizado com sucesso. | {"status_code":200,"user_id":1,"user_type":"Admin","ip":"192.168.1.118"}
 [2026-01-16 12:56:12] [INFO] [API_AUTH] Sucesso na API: Login realizado com sucesso. | {"status_code":200,"user_id":1,"user_type":"Admin","ip":"127.0.0.1"}
 [2026-01-16 12:59:41] [INFO] [API_AUTH] Sucesso na API: Login realizado com sucesso. | {"status_code":200,"user_id":1,"user_type":"Admin","ip":"127.0.0.1"}
+[2026-01-16 13:45:02] [INFO] [API_AUTH] Sucesso na API: Login realizado com sucesso. | {"status_code":200,"user_id":1,"user_type":"Admin","ip":"192.168.1.118"}
