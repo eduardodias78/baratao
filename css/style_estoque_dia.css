@@ -1,0 +1,225 @@
+/* 
+   SISTEMA DE GESTÃO - ESTOQUE DO DIA
+   Arquivo: style_estoque_dia.css
+   Versão: 4.1 (Completo + Centralizado)
+*/
+
+:root {
+  --color-primary: #ff5722;
+  --color-primary-light: #ff8a50;
+  --color-secondary: #4caf50;
+  --color-text-primary: #333;
+  --color-text-secondary: #666;
+  --color-background-light: #f8f8f8;
+  --color-white: #ffffff;
+  --color-info: #2196f3;
+  --color-warning: #ffc107;
+  --color-error: #f44336;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 5px 15px rgba(0, 0, 0, 0.08);
+
+  --radius-md: 12px;
+  --radius-xl: 20px;
+  --radius-pill: 50px;
+}
+
+/* ==================== FILTROS ==================== */
+.category-nav-container {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: var(--color-background-light);
+  padding: 10px 0;
+  margin-bottom: 20px;
+  width: 100%;
+  border-radius: 12px; /* Arredondado para combinar com o layout centralizado */
+}
+
+.filters-buttons {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 5px 5px 10px 5px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.filters-buttons::-webkit-scrollbar { display: none; }
+
+.filter-btn {
+  background: var(--color-white);
+  border: 1px solid rgba(0,0,0,0.1);
+  color: var(--color-text-secondary);
+  padding: 8px 16px; 
+  border-radius: 20px;
+  font-weight: 500; 
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: var(--shadow-sm);
+  display: flex; 
+  align-items: center; 
+  gap: 8px; 
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* CORREÇÃO DOS ÍCONES */
+.filter-btn i { 
+    font-size: 13px !important;
+    width: 13px !important;
+    height: 13px !important;
+    line-height: 13px !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+}
+
+.filter-btn:hover { transform: translateY(-1px); }
+
+.filter-btn.active {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+  color: white; 
+  border-color: transparent;
+  box-shadow: var(--shadow-md);
+  transform: scale(1.05);
+}
+
+/* ==================== GRID E CARDS ==================== */
+.estoque-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 15px;
+    padding-bottom: 60px;
+}
+
+.card-produto {
+    background: var(--color-white);
+    border-radius: var(--radius-md);
+    padding: 15px;
+    border: 1px solid rgba(0,0,0,0.05);
+    box-shadow: var(--shadow-sm);
+    display: flex; flex-direction: column; gap: 12px;
+    transition: transform 0.2s;
+    position: relative;
+}
+
+.card-produto.alerta-baixo {
+    border: 2px solid var(--color-warning);
+    background: #fff8e1;
+    animation: pulse 2s infinite;
+}
+
+.card-produto.esgotado {
+    background: #f5f5f5;
+    opacity: 0.7;
+    border: 1px dashed #ccc;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(255, 193, 7, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 193, 7, 0); }
+}
+
+.card-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+}
+.card-title {
+    font-weight: 600; color: var(--color-text-primary); font-size: 15px; line-height: 1.3;
+}
+.card-status {
+    font-size: 10px; font-weight: 800; text-transform: uppercase; padding: 3px 8px; border-radius: 4px;
+}
+
+/* Controles */
+.qtd-control {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--color-background-light);
+    border-radius: 8px; padding: 6px;
+}
+.btn-qtd {
+    width: 36px; height: 36px; border: none; border-radius: 8px;
+    background: var(--color-white); color: var(--color-text-primary);
+    font-size: 16px; cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    display: flex; align-items: center; justify-content: center;
+}
+.btn-qtd:active { transform: scale(0.9); }
+.btn-qtd.add { color: var(--color-primary); }
+.qtd-display { font-size: 18px; font-weight: 700; color: var(--color-text-primary); }
+
+.barra-estoque { height: 6px; background: #e0e0e0; border-radius: 3px; overflow: hidden; margin-top: 5px; }
+.barra-fill { height: 100%; background: var(--color-secondary); width: 100%; transition: width 0.3s; }
+
+/* Switch */
+.switch { position: relative; display: inline-block; width: 46px; height: 24px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 34px; }
+.slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
+input:checked + .slider { background-color: var(--color-secondary); }
+input:checked + .slider:before { transform: translateX(22px); }
+
+.legenda-estoque { display: flex; gap: 15px; align-items: center; font-size: 12px; color: var(--color-text-secondary); margin-left: auto; }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 5px; }
+.dot-ok { background: var(--color-secondary); }
+.dot-low { background: var(--color-warning); }
+.dot-out { background: #ccc; }
+
+/* Botão de Configurar Estoque Mínimo */
+.btn-config-min {
+    background: none;
+    border: none;
+    color: #999;
+    cursor: pointer;
+    font-size: 12px;
+    padding: 4px;
+    transition: color 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.btn-config-min:hover { color: var(--color-primary); }
+
+/* ==================== CENTRALIZAÇÃO DE PÁGINA (NOVO) ==================== */
+/* Adicionado para centralizar o layout sem sidebar */
+
+.principal {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    width: 95% !important;
+    max-width: 1200px !important;
+    padding: 20px;
+    display: block;
+    float: none;
+}
+
+/* Ajuste para o header não colar na borda */
+.header-section {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Ajuste para a barra de filtros não vazar */
+.category-nav-container {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 0;
+    padding-right: 0;
+    box-sizing: border-box;
+}
+
+/* Ajuste responsivo para mobile */
+@media (max-width: 768px) {
+    .principal {
+        width: 100% !important;
+        padding: 10px;
+    }
+    
+    .category-nav-container {
+        width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+        border-radius: 0;
+    }
+}

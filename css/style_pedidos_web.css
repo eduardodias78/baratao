@@ -1,0 +1,413 @@
+/* 
+   BARATÃO ASSADOS - PAINEL DE PEDIDOS WEB
+   Arquivo: style_pedidos_web.css
+   Versão: 12.1 - Ajuste Fino (Botões Idênticos)
+*/
+
+/* ==================== 1. RESET E VARIÁVEIS ==================== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  /* Cores Principais */
+  --color-primary: #ff5722;
+  --color-primary-light: #ff8a50;
+  --color-primary-dark: #e64a19;
+  --color-secondary: #4caf50;
+  --color-text-primary: #333;
+  --color-text-secondary: #666;
+  --color-background-light: #f8f8f8;
+  --color-white: #ffffff;
+  
+  /* Cores de Status */
+  --color-info: #2196f3;
+  --color-warning: #ffc107;
+  --color-error: #f44336;
+  --color-completed: #9c27b0;
+
+  /* Backgrounds de Status */
+  --color-status-warning-bg: rgba(255, 193, 7, 0.15);
+  --color-status-info-bg: rgba(33, 150, 243, 0.15);
+  --color-status-success-bg: rgba(76, 175, 80, 0.15);
+  --color-status-completed-bg: rgba(156, 39, 176, 0.15);
+  --color-status-error-bg: rgba(244, 67, 54, 0.15);
+
+  /* Espaçamento e Layout */
+  --spacing-sm: 10px;
+  --spacing-md: 15px;
+  --spacing-lg: 20px;
+  --spacing-xl: 25px;
+
+  /* Sombras e Bordas */
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.05);
+  --shadow-md: 0 5px 15px rgba(0,0,0,0.08);
+  --shadow-modal: 0 20px 60px rgba(0,0,0,0.4);
+  --radius-md: 12px;
+  --radius-xl: 20px;
+  --radius-circle: 50%;
+  --radius-pill: 50px;
+  
+  /* Altura Padrão do Header */
+  --header-height: 80px;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: var(--color-white);
+  color: var(--color-text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ==================== 2. ESTRUTURA E HEADER ==================== */
+.container-pedidos_web {
+    max-width: 1400px;
+    margin: var(--spacing-xl) auto;
+    padding: var(--spacing-lg);
+    display: flex; flex-direction: column; gap: var(--spacing-xl);
+}
+
+.header-pedidos_web {
+    background: var(--color-white);
+    border-radius: var(--radius-xl);
+    height: var(--header-height);
+    padding: 0 var(--spacing-xl);
+    box-shadow: var(--shadow-md);
+    display: flex; justify-content: space-between; align-items: center;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.logo-container-header { display: flex; align-items: center; gap: var(--spacing-md); }
+
+.logo-icon {
+    width: 50px; 
+    height: 50px;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+    border-radius: 50%;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    color: white; 
+    font-size: 24px;
+    box-shadow: var(--shadow-sm);
+}
+.logo-text-header h1 { font-size: 20px; color: var(--color-primary); margin: 0; line-height: 1.2; }
+.logo-text-header p { font-size: 12px; color: var(--color-text-secondary); margin: 0; }
+
+/* BOTÃO SAIR (PADRÃO MASTER) */
+.btn-logout {
+    background: #fff0eb; 
+    color: var(--color-primary);
+    padding: 10px 20px; 
+    border-radius: var(--radius-pill);
+    border: none; 
+    font-weight: 600; 
+    font-size: 14px; /* Fixado em 14px */
+    line-height: 1;  /* Garante altura consistente */
+    cursor: pointer;
+    display: flex; 
+    align-items: center; 
+    gap: 8px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+.btn-logout:hover { 
+    background: var(--color-primary); 
+    color: white; 
+    transform: translateY(-2px); 
+    box-shadow: var(--shadow-sm);
+}
+
+/* ==================== 3. STATUS CARD ==================== */
+.status-card-pedidos_web {
+    background: var(--color-white);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-md);
+    display: flex; flex-wrap: wrap; gap: var(--spacing-xl);
+    align-items: center; justify-content: space-between;
+}
+
+.status-info { display: flex; align-items: center; gap: var(--spacing-lg); }
+.status-indicator { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--color-secondary); }
+.status-dot { width: 12px; height: 12px; background: var(--color-secondary); border-radius: 50%; animation: blink 2s infinite; }
+.current-time { 
+    font-weight: 700; color: var(--color-primary); 
+    background: rgba(255,87,34,0.1); padding: 5px 15px; 
+    border-radius: var(--radius-pill); 
+}
+
+.stats-pedidos_web {
+    display: flex; gap: var(--spacing-md); flex-wrap: wrap; flex: 1; justify-content: flex-start;
+}
+.stat-box {
+    background: var(--color-background-light);
+    padding: 10px 20px; border-radius: var(--radius-md);
+    text-align: center; min-width: 110px;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+.stat-number { display: block; font-size: 22px; font-weight: 700; color: var(--color-primary); }
+.stat-label { font-size: 12px; color: var(--color-text-secondary); }
+
+/* ==================== 4. FILTROS E BUSCA ==================== */
+.filtros-pedidos_web {
+    background: var(--color-white);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-md);
+    display: flex; 
+    flex-direction: column; 
+    gap: 20px;
+}
+
+.filtro-buttons { 
+    display: flex; 
+    gap: 10px; 
+    flex-wrap: wrap;
+    width: 100%;
+    padding-bottom: 5px;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.filtro-btn {
+    background: var(--color-background-light);
+    border: 1px solid transparent;
+    color: var(--color-text-secondary);
+    padding: 10px 20px;
+    border-radius: var(--radius-pill);
+    cursor: pointer; transition: all 0.3s ease;
+    font-weight: 500; font-size: 14px;
+    display: flex; align-items: center; gap: 8px;
+    white-space: nowrap;
+}
+.filtro-btn:hover { background: #e0e0e0; transform: translateY(-2px); }
+.filtro-btn.active {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+    color: white; box-shadow: var(--shadow-sm);
+}
+
+.filtro-btn[data-filter="cancelado"] {
+    color: var(--color-error);
+    border: 1px solid rgba(244, 67, 54, 0.2);
+    background-color: #fff;
+}
+.filtro-btn[data-filter="cancelado"]:hover { background: #ffebee; }
+.filtro-btn[data-filter="cancelado"].active { 
+    background: var(--color-error); 
+    color: white; 
+    border-color: var(--color-error);
+}
+
+.search-sort-container {
+    display: flex; 
+    gap: 15px; 
+    width: 100%; 
+    align-items: center;
+}
+
+.search-wrapper { position: relative; flex: 3; display: flex; align-items: center; }
+
+#search-input {
+    width: 100%;
+    padding: 12px 75px 12px 20px;
+    border: 1px solid rgba(0,0,0,0.1);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-background-light);
+    font-family: 'Poppins', sans-serif; font-size: 14px;
+    color: var(--color-text-primary);
+    transition: all 0.3s ease;
+}
+#search-input:focus {
+    background-color: var(--color-white);
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(255, 87, 34, 0.1);
+    outline: none;
+}
+
+.search-wrapper::after {
+    content: '\f002'; font-family: 'Font Awesome 5 Free'; font-weight: 900;
+    position: absolute; right: 20px; color: var(--color-text-secondary); pointer-events: none;
+}
+
+.btn-clear-search {
+    position: absolute; right: 45px; top: 50%; transform: translateY(-50%);
+    background: #e0e0e0; border: none; color: #666;
+    width: 22px; height: 22px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 11px; z-index: 2; transition: all 0.2s ease;
+}
+.btn-clear-search:hover { background: var(--color-error); color: white; }
+
+#sort-select {
+    flex: 1; min-width: 180px;
+    padding: 12px 40px 12px 20px;
+    border: 1px solid rgba(0,0,0,0.1);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-background-light);
+    color: var(--color-text-primary);
+    font-family: 'Poppins', sans-serif; font-size: 14px;
+    cursor: pointer; appearance: none; -webkit-appearance: none;
+    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23FF5722%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat; background-position: right 15px top 50%; background-size: 10px auto;
+}
+
+/* ==================== 5. CARDS DE PEDIDOS ==================== */
+.pedidos-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+.card-pedido {
+    background: var(--color-white);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+    box-shadow: var(--shadow-md);
+    border-left: 4px solid var(--color-primary);
+    display: flex; flex-direction: column; gap: var(--spacing-md);
+    transition: transform 0.3s ease;
+}
+.card-pedido:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+
+.card-pedido.status-warning { border-left-color: var(--color-warning); }
+.card-pedido.status-info { border-left-color: var(--color-info); }
+.card-pedido.status-success { border-left-color: var(--color-secondary); }
+.card-pedido.status-completed { border-left-color: var(--color-completed); }
+.card-pedido.status-error { border-left-color: var(--color-error); }
+
+.card-header-pedido {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    border-bottom: 1px solid rgba(0,0,0,0.05); padding-bottom: 10px;
+}
+.pedido-id { font-size: 16px; font-weight: 700; color: var(--color-primary); }
+.pedido-cliente { font-size: 14px; color: var(--color-text-secondary); }
+
+.pedido-status {
+    padding: 4px 10px; border-radius: var(--radius-sm);
+    font-size: 12px; font-weight: 600;
+    background: rgba(0,0,0,0.05); color: var(--color-text-primary);
+    display: flex; align-items: center; gap: 5px;
+}
+.card-pedido.status-warning .pedido-status { background: var(--color-status-warning-bg); color: var(--color-warning); }
+.card-pedido.status-success .pedido-status { background: var(--color-status-success-bg); color: var(--color-secondary); }
+.card-pedido.status-completed .pedido-status { background: var(--color-status-completed-bg); color: var(--color-completed); }
+.card-pedido.status-error .pedido-status { background: var(--color-status-error-bg); color: var(--color-error); }
+
+.item-line { display: flex; gap: 8px; font-size: 13px; align-items: center; }
+.item-qty { 
+    background: rgba(255,87,34,0.1); color: var(--color-primary);
+    padding: 2px 6px; border-radius: 4px; font-weight: bold; font-size: 11px;
+}
+
+.pedido-meta {
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid rgba(0,0,0,0.05); padding-top: 10px;
+}
+.pedido-total { font-size: 16px; font-weight: 700; color: var(--color-primary); }
+
+.btn-detalhes {
+    width: 100%; background: var(--color-primary); color: white;
+    border: none; padding: 10px; border-radius: var(--radius-md);
+    font-weight: 600; cursor: pointer; transition: 0.3s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.btn-detalhes:hover { background: var(--color-primary-dark); }
+
+/* ==================== 6. MODAL DE DETALHES ==================== */
+.modal-pedidos_web {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6); z-index: 10000;
+    align-items: center; justify-content: center; animation: fadeIn 0.3s;
+}
+.modal-content-pedidos_web {
+    background: white; border-radius: var(--radius-xl);
+    width: 90%; max-width: 700px; max-height: 90vh; overflow-y: auto;
+    box-shadow: var(--shadow-modal); animation: scaleIn 0.3s;
+}
+.modal-header-pedidos_web {
+    padding: 20px; border-bottom: 1px solid #eee;
+    display: flex; justify-content: space-between; align-items: center;
+}
+.modal-header-pedidos_web h2 { font-size: 22px; color: var(--color-primary); margin: 0; }
+.close-btn-modal { background: none; border: none; font-size: 24px; cursor: pointer; color: #999; }
+
+.modal-body-pedidos_web { padding: 25px; }
+
+.detail-section { margin-bottom: 20px; }
+.detail-section h4 { 
+    font-size: 15px; color: var(--color-primary); 
+    border-bottom: 1px solid #eee; padding-bottom: 5px; margin-bottom: 10px; 
+}
+.detail-row { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 8px; }
+.detail-label { color: #666; font-weight: 500; }
+.detail-value { font-weight: 600; color: #333; }
+
+.items-table { background: #fff5f2; border-radius: 8px; padding: 15px; width: 100%; border-collapse: collapse; }
+.items-table th { text-align: left; font-size: 13px; color: #666; padding-bottom: 10px; border-bottom: 1px solid rgba(0,0,0,0.1); }
+.items-table td { padding: 10px 0; border-bottom: 1px dashed rgba(255,87,34,0.2); font-size: 14px; vertical-align: top; }
+.items-table tr:last-child td { border-bottom: none; }
+
+.summary-row { display: flex; justify-content: space-between; font-size: 14px; margin-top: 5px; }
+.summary-row.total { 
+    font-size: 18px; font-weight: 700; color: var(--color-primary); 
+    margin-top: 15px; border-top: 1px solid #eee; padding-top: 10px; 
+}
+
+.modal-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+.btn-status {
+    flex: 1; padding: 12px; border: none; border-radius: var(--radius-md);
+    color: white; font-weight: bold; font-size: 14px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    transition: transform 0.2s;
+}
+.btn-status:hover { transform: translateY(-2px); }
+.btn-confirm { background: var(--color-info); }
+.btn-prepare { background: var(--color-primary); }
+.btn-ready { background: var(--color-secondary); }
+.btn-deliver { background: var(--color-completed); }
+.btn-cancel { background: var(--color-error); }
+
+/* ==================== 7. NOTIFICAÇÕES ==================== */
+.notificationArea {
+  position: fixed; top: 20px; right: 20px; z-index: 10001;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.notification {
+  background: white; padding: 15px 20px; border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  display: flex; align-items: center; gap: 10px;
+  border-left: 5px solid #333;
+  animation: slideInRight 0.3s ease;
+}
+.notification--success { border-color: var(--color-secondary); }
+.notification--error { border-color: var(--color-error); }
+.notification--warning { border-color: var(--color-warning); }
+.notification__icon { font-size: 18px; }
+
+/* ==================== 8. PAGINAÇÃO ==================== */
+.pagination-controls {
+    display: flex; justify-content: center; gap: 15px; margin-top: 30px;
+}
+.pagination-controls button {
+    width: 40px; height: 40px; border-radius: 50%; border: none;
+    background: var(--color-primary); color: white; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+}
+.pagination-controls button:disabled { background: #ccc; cursor: not-allowed; }
+
+/* ==================== 9. ANIMAÇÕES GERAIS ==================== */
+@keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+@keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0.3; } }
+@keyframes slideInRight { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes scaleIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* ==================== 10. RESPONSIVIDADE ==================== */
+@media (max-width: 768px) {
+    .filtros-pedidos_web { gap: 15px; }
+    .search-sort-container { flex-direction: column; width: 100%; }
+    .search-wrapper, #sort-select { width: 100%; flex: none; }
+    .status-card-pedidos_web { flex-direction: column; align-items: flex-start; }
+    .stats-pedidos_web { width: 100%; justify-content: space-between; }
+    .modal-content-pedidos_web { width: 95%; padding: 15px; }
+    .modal-actions { flex-direction: column; }
+}

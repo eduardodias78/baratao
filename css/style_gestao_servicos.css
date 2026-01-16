@@ -1,0 +1,87 @@
+/* 
+   SISTEMA DE GESTÃO - SERVIÇOS
+   Arquivo: style_gestao_servicos.css
+   Versão: 1.2 (Com Espaçamento Ajustado)
+*/
+
+/* --- Grid de Dias da Semana (Modal) --- */
+.dias-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 10px;
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #eee;
+}
+
+.chk-dia {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #555;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+.chk-dia:hover {
+    background: #e3f2fd;
+}
+
+.chk-dia input {
+    cursor: pointer;
+}
+
+/* Destaque para Feriados */
+.chk-dia.feriado {
+    color: #d32f2f;
+    font-weight: 600;
+}
+.chk-dia.feriado:hover {
+    background: #ffebee;
+}
+
+/* --- Tags de Dias na Tabela --- */
+.dia-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    background: #e0f7fa;
+    color: #006064;
+    margin-right: 4px;
+    margin-bottom: 4px;
+    border: 1px solid #b2ebf2;
+}
+
+.dia-tag.feriado {
+    background: #ffebee;
+    color: #c62828;
+    border-color: #ffcdd2;
+}
+
+/* --- Ajustes de Layout e Espaçamento (Correção Solicitada) --- */
+
+/* Garante que o alerta de recesso não cole no header */
+#alerta-recesso {
+    margin-top: 20px;
+}
+
+/* Se não tiver alerta, o crud-header precisa de margem superior */
+.crud-header {
+    margin-top: 20px; /* Desgruda do topo/header */
+    margin-bottom: 25px; /* Desgruda da tabela */
+}
+
+/* Centralização herdada (Reforço caso necessário) */
+.principal {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+        padding-left: 0;
+        padding-right: 0;
+    }
+}
