@@ -1,15 +1,21 @@
 <?php
 /**
  * SISTEMA DE GESTÃO - DASHBOARD (WHITE LABEL)
- * Versão: 15.6 - Padrão Data-Action (Links controlados via JS)
+ * Versão: 20.0 - Security First & Identidade Visual
  */
 
 define('BASE_DIR', __DIR__);
+
+// --- CONFIGURAÇÃO DE FUSO HORÁRIO ---
+date_default_timezone_set('America/Sao_Paulo');
 
 require_once BASE_DIR . '/config/database.php';
 require_once BASE_DIR . '/includes/logger.php';
 require_once BASE_DIR . '/includes/security.php';
 require_once BASE_DIR . '/includes/auth.php';
+
+// 1. IMPORTANTE: Carrega Configurações da Empresa (Logo, Redes, Nome)
+require_once BASE_DIR . '/includes/config_empresa.php';
 
 // Configuração de Erros
 if (!defined('DEV_MODE')) define('DEV_MODE', true);
@@ -31,13 +37,12 @@ $usuarioNome = $usuario['nome'];
 $usuarioTipo = $usuario['tipo'];
 $csrfToken = gerarTokenCSRF();
 
-// --- BUSCA DADOS DA EMPRESA ---
-$nomeEmpresa = 'Sistema de Gestão';
-try {
-    $stmtEmpresa = $pdo->query("SELECT nome_fantasia FROM empresa LIMIT 1");
-    $empresa = $stmtEmpresa->fetch(PDO::FETCH_ASSOC);
-    if ($empresa && !empty($empresa['nome_fantasia'])) $nomeEmpresa = $empresa['nome_fantasia'];
-} catch (Exception $e) {}
+// --- DADOS DA EMPRESA (Vindos do config_empresa.php) ---
+$nomeEmpresa = !empty($empresaConfig['nome']) ? $empresaConfig['nome'] : 'Sistema de Gestão';
+$logoEmpresa = !empty($empresaConfig['logo']) ? $empresaConfig['logo'] : '';
+$instagram   = !empty($empresaConfig['instagram']) ? $empresaConfig['instagram'] : '';
+$facebook    = !empty($empresaConfig['facebook']) ? $empresaConfig['facebook'] : '';
+$whatsapp    = !empty($empresaConfig['telefone']) ? $empresaConfig['telefone'] : '';
 
 // --- API BACKEND (AJAX) ---
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
@@ -52,44 +57,65 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
     try {
         switch ($_POST['action']) {
             case 'getDashboardData':
-                $hoje = date('Y-m-d');
                 
                 // 1. Resumo Executivo
                 $sqlStats = "SELECT 
                     COUNT(id) as total,
                     SUM(CASE WHEN status != 'cancelado' THEN valor_total ELSE 0 END) as faturamento,
                     SUM(CASE WHEN status IN ('entregue','pronto') THEN 1 ELSE 0 END) as concluidos
-                    FROM pedidos WHERE DATE(data_pedido) = ?";
+                    FROM pedidos WHERE DATE(data_pedido) = CURDATE()";
                 $stmt = $pdo->prepare($sqlStats);
-                $stmt->execute([$hoje]);
+                $stmt->execute();
                 $stats = $stmt->fetch(PDO::FETCH_ASSOC);
 
                 $pedidosHoje = (int)$stats['total'];
                 $taxaConclusao = $pedidosHoje > 0 ? ((int)$stats['concluidos'] / $pedidosHoje) * 100 : 0;
 
-                // 2. Métrica de Performance (Tempo de Entrega)
-                $sqlSpeed = "SELECT AVG(TIMESTAMPDIFF(MINUTE, CONCAT(data_pedido, ' ', hora_pedido), data_atualizacao)) 
+                // 2. Métrica de Performance
+                $sqlSpeed = "SELECT AVG(
+                                TIMESTAMPDIFF(MINUTE, 
+                                    data_criacao, 
+                                    COALESCE(data_entrega, data_atualizacao)
+                                )
+                             ) 
                              FROM pedidos 
-                             WHERE status = 'entregue' AND DATE(data_pedido) = ?";
+                             WHERE status = 'entregue' 
+                             AND DATE(COALESCE(data_entrega, data_atualizacao)) = CURDATE()";
+                             
                 $stmtSpeed = $pdo->prepare($sqlSpeed);
-                $stmtSpeed->execute([$hoje]);
+                $stmtSpeed->execute();
                 $avgDelivery = $stmtSpeed->fetchColumn();
                 $tempoMedio = $avgDelivery ? round($avgDelivery) : 0;
 
                 // 3. Alertas
-                $stmtAlert = $pdo->prepare("SELECT COUNT(*) FROM pedidos WHERE status = 'pendente' AND TIMESTAMP(data_pedido, hora_pedido) < (NOW() - INTERVAL 15 MINUTE)");
+                $sqlAlert = "SELECT COUNT(*) FROM pedidos 
+                             WHERE status = 'pendente' 
+                             AND TIMESTAMPDIFF(MINUTE, data_criacao, NOW()) > 5";
+                $stmtAlert = $pdo->prepare($sqlAlert);
                 $stmtAlert->execute();
                 $pendentesAtrasados = $stmtAlert->fetchColumn();
 
                 $alerts = [];
                 if ($pendentesAtrasados > 0) {
-                    $alerts[] = ['type' => 'warning', 'icon' => 'exclamation-triangle', 'message' => "$pendentesAtrasados pedidos aguardando há +15min!", 'time' => 'Agora'];
+                    $alerts[] = ['type' => 'warning', 'icon' => 'exclamation-triangle', 'message' => "$pendentesAtrasados pedidos aguardando há +5min!", 'time' => ' Agora'];
                 } else {
                     $alerts[] = ['type' => 'success', 'icon' => 'check-circle', 'message' => "Pedidos em dia.", 'time' => 'Agora'];
                 }
 
                 // 4. Equipe
-                $team = [['name' => $usuarioNome, 'status' => 'online', 'station' => $usuarioTipo]];
+                $sqlTeam = "SELECT id, nome, tipo, ultimo_acesso,
+                                CASE WHEN ultimo_acesso >= DATE_SUB(NOW(), INTERVAL 5 MINUTE) THEN 'online' ELSE 'offline' END as status_calculado
+                            FROM usuarios WHERE tipo IN ('Admin', 'Funcionario') AND ativo = 1
+                            ORDER BY status_calculado DESC, nome ASC";
+                $stmtTeam = $pdo->query($sqlTeam);
+                $membros = $stmtTeam->fetchAll(PDO::FETCH_ASSOC);
+                
+                $team = [];
+                foreach($membros as $m) {
+                    $isMe = ($m['id'] == $usuarioId);
+                    $lastSeen = $m['ultimo_acesso'] ? date('H:i', strtotime($m['ultimo_acesso'])) : 'Nunca';
+                    $team[] = ['name' => htmlspecialchars($m['nome']) . ($isMe ? ' (Você)' : ''), 'status' => $m['status_calculado'], 'station' => $m['tipo'], 'last_seen' => $lastSeen];
+                }
 
                 $response = [
                     'sucesso' => true,
@@ -120,7 +146,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
 }
 
 $nonce = bin2hex(random_bytes(16));
-header("Content-Security-Policy: default-src 'self'; script-src 'self' 'nonce-{$nonce}' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; connect-src 'self';");
+header("Content-Security-Policy: default-src 'self'; script-src 'self' 'nonce-{$nonce}' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; connect-src 'self';");
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -131,6 +157,7 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self' 'nonce-{$
     <link rel="stylesheet" href="./css/style_dashboard.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body>
     <div id="app-data"
@@ -144,51 +171,53 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self' 'nonce-{$
     <div class="sidebar-overlay" id="sidebar-overlay"></div>
     <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
-            <h2><i class="fas fa-cogs"></i> Gestão Administrativa</h2>
+            <!-- LOGO NA SIDEBAR -->
+            <div class="logo-area" style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+                <?php if (!empty($logoEmpresa)): ?>
+                    <img src="<?php echo htmlspecialchars($logoEmpresa); ?>" 
+                         alt="Logo" 
+                         style="height:40px; width:40px; border-radius:50%; object-fit:cover;"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <i class="fas fa-fire" style="display:none; font-size:24px; color:var(--color-primary);"></i>
+                <?php else: ?>
+                    <i class="fas fa-fire" style="font-size:24px; color:var(--color-primary);"></i>
+                <?php endif; ?>
+                <h2 style="margin:0; font-size:18px;">Gestão</h2>
+            </div>
             <button class="sidebar-close-btn" id="sidebar-close"><i class="fas fa-times"></i></button>
         </div>
         
         <div class="sidebar-content">
-            <!-- Grupo: Operacional -->
             <div class="menu-group">
                 <div class="menu-label">Operacional</div>
-                
-                <a href="dashboard.php" class="menu-item" style="color:var(--color-primary); background:var(--color-background-light); border-left-color:var(--color-primary)">
+                <a href="dashboard.php" class="menu-item active" style="color:var(--color-primary); background:var(--color-background-light); border-left-color:var(--color-primary)">
                     <i class="fas fa-chart-line"></i> Dashboard
                 </a>
-                
-                <!-- Usando data-action para controle via JS -->
-                <a href="#" class="menu-item" data-action="go-to-cardapio">
-                    <i class="fas fa-cash-register"></i> Novo Pedido (Balcão)
-                </a>
-
-                <a href="#" class="menu-item" data-action="go-to-pedidos-web">
-                    <i class="fas fa-clipboard-list"></i> Gestão de Pedidos
-                </a>
-
-                <a href="#" class="menu-item" data-action="go-to-estoque-dia">
-                    <i class="fas fa-boxes"></i> Estoque Dia
-                </a>
+                <a href="#" class="menu-item" data-action="go-to-cardapio"><i class="fas fa-cash-register"></i> Novo Pedido Balcão</a>
+                <a href="#" class="menu-item" data-action="go-to-pedidos-web"><i class="fas fa-clipboard-list"></i> Gestão de Pedidos</a>
+                <a href="#" class="menu-item" data-action="go-to-estoque-dia"><i class="fas fa-boxes"></i> Estoque do Dia</a>
             </div>
 
-            <!-- Grupo: Cadastros (Também padronizados com data-action se desejar, ou href direto com target) -->
-            <!-- Como o usuário pediu padronização, vamos usar data-action aqui também para consistência -->
             <div class="menu-group">
                 <div class="menu-label">Cadastros</div>
-                <a href="#" class="menu-item" data-action="go-to-produtos">
-                    <i class="fas fa-hamburger"></i> Produtos e Grupos
-                </a>
-                <a href="#" class="menu-item" data-action="go-to-servicos">
-                    <i class="fas fa-calendar-alt"></i> Serviços e Recessos
-                </a>
-                <a href="#" class="menu-item" data-action="go-to-usuarios">
-                    <i class="fas fa-users-cog"></i> Usuários e Equipe
-                </a>
+                <a href="#" class="menu-item" data-action="go-to-produtos"><i class="fas fa-hamburger"></i> Produtos e Categorias</a>
+                <a href="#" class="menu-item" data-action="go-to-servicos"><i class="fas fa-calendar-alt"></i> Serviços e Recessos</a>
+                <a href="#" class="menu-item" data-action="go-to-taxas"><i class="fas fa-map-marker-alt"></i> Taxas de Entrega</a>
+                <a href="#" class="menu-item" data-action="go-to-usuarios"><i class="fas fa-users-cog"></i> Usuários e Equipe</a>
             </div>
         </div>
 
         <div class="sidebar-footer">
-            Versão 15.6<br><?php echo htmlspecialchars($nomeEmpresa); ?>
+            <!-- REDES SOCIAIS -->
+            <div class="social-links" style="display:flex; justify-content:center; gap:15px; margin-bottom:10px;">
+                <?php if($instagram): ?>
+                    <a href="https://instagram.com/<?php echo htmlspecialchars(str_replace('@', '', $instagram)); ?>" target="_blank" style="color:#E1306C;"><i class="fab fa-instagram fa-lg"></i></a>
+                <?php endif; ?>
+                <?php if($whatsapp): ?>
+                    <a href="https://wa.me/<?php echo preg_replace('/[^0-9]/', '', $whatsapp); ?>" target="_blank" style="color:#25D366;"><i class="fab fa-whatsapp fa-lg"></i></a>
+                <?php endif; ?>
+            </div>
+            <small>Versão 20.0<br><?php echo htmlspecialchars($nomeEmpresa); ?></small>
         </div>
     </aside>
 
@@ -197,11 +226,19 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self' 'nonce-{$
     <div class="principal">
         <header class="header-section">
             <div class="logo-container">
-                <button class="menu-toggle-btn" id="menu-toggle">
-                    <i class="fas fa-bars"></i>
-                </button>
+                <button class="menu-toggle-btn" id="menu-toggle"><i class="fas fa-bars"></i></button>
                 
-                <div class="logo-icon"><i class="fas fa-fire"></i></div>
+                <!-- LOGO NO HEADER PRINCIPAL -->
+                <?php if (!empty($logoEmpresa)): ?>
+                    <img src="<?php echo htmlspecialchars($logoEmpresa); ?>" 
+                         alt="Logo" 
+                         style="height:45px; width:45px; border-radius:50%; object-fit:cover; margin-right:10px;"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <div class="logo-icon" style="display:none;"><i class="fas fa-fire"></i></div>
+                <?php else: ?>
+                    <div class="logo-icon"><i class="fas fa-fire"></i></div>
+                <?php endif; ?>
+
                 <div class="logo-text">
                     <h1><?php echo htmlspecialchars($nomeEmpresa); ?></h1>
                     <p class="logo-subtitle">Dashboard do Funcionário</p>
@@ -213,7 +250,7 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self' 'nonce-{$
             </div>
         </header>
 
-        <!-- Status e Relógio -->
+        <!-- (Restante do HTML Mantido Igual - Cards, Gráficos, etc) -->
         <section class="status-card" style="justify-content: flex-end;">
             <div class="status-info" style="width: auto;">
                 <div class="current-time">
@@ -236,8 +273,8 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self' 'nonce-{$
             <section class="dashboard-section quick-actions-section">
                 <h3><i class="fas fa-bolt"></i> Ações Rápidas</h3>
                 <div class="action-buttons">
+                    <button class="action-button" data-action="go-to-cardapio"><i class="fas fa-utensils"></i> <span>Novo Pedido Balcão</span></button>
                     <button class="action-button" data-action="go-to-pedidos-web"><i class="fas fa-clipboard-list"></i> <span>Gestão de Pedidos</span></button>
-                    <button class="action-button" data-action="go-to-cardapio"><i class="fas fa-utensils"></i> <span>Novo Pedido (Balcão)</span></button>
                     <button class="action-button" data-action="go-to-estoque-dia"><i class="fas fa-boxes"></i> <span>Estoque do Dia</span></button>
                 </div>
             </section>
@@ -248,7 +285,7 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self' 'nonce-{$
             </section>
 
             <section class="dashboard-section team-status-section">
-                <h3><i class="fas fa-users"></i> Equipe Online</h3>
+                <h3><i class="fas fa-users"></i> Equipe</h3>
                 <div class="team-list" id="team-status-list"><div class="empty-state">Carregando...</div></div>
             </section>
 
@@ -274,7 +311,7 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self' 'nonce-{$
         </div>
     </div>
 
-    <div id="notificationArea"></div>
+    <div id="notificationArea" class="notificationArea"></div>
     <script nonce="<?php echo $nonce; ?>" src="js/logger.js"></script>
     <script nonce="<?php echo $nonce; ?>" src="js/dashboard.js"></script>
 </body>

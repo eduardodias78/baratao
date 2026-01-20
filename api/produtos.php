@@ -1,22 +1,25 @@
 <?php
 /**
  * API - GESTÃO DE PRODUTOS
- * Versão: 3.5 (Nomenclatura: Categorias)
+ * Versão: 20.3 - Completa (Edição Categoria + Travas de Segurança Originais)
  */
 define('BASE_DIR', dirname(__DIR__));
 require_once BASE_DIR . '/config/database.php';
 require_once BASE_DIR . '/includes/auth.php';
+require_once BASE_DIR . '/includes/security.php'; // Adicionado para CSRF
 
 header('Content-Type: application/json');
 ini_set('display_errors', 0);
 error_reporting(E_ALL);
 
+// 1. Validação de Autenticação
 if (!estaAutenticado()) {
     http_response_code(401);
     echo json_encode(['sucesso' => false, 'mensagem' => 'Não autorizado']);
     exit;
 }
 
+// 2. Validação de Permissão (Apenas Funcionario/Admin)
 $usuario = obterUsuarioAutenticado($pdo);
 if (!in_array($usuario['tipo'], ['Funcionario', 'Admin'])) {
     http_response_code(403);
@@ -30,10 +33,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
     try {
         $action = $_POST['action'];
 
-        // 1. LISTAR PRODUTOS
+        // --- 1. LISTAR PRODUTOS ---
         if ($action === 'listar') {
             $busca = $_POST['busca'] ?? '';
             $termo = "%$busca%";
+            
             $sql = "
                 SELECT p.*, 
                 GROUP_CONCAT(DISTINCT s.nome SEPARATOR ', ') as servicos_nomes,
@@ -50,7 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             $response = ['sucesso' => true, 'dados' => $stmt->fetchAll(PDO::FETCH_ASSOC)];
         }
         
-        // 2. OBTER DETALHES
+        // --- 2. OBTER DETALHES ---
         elseif ($action === 'obter_detalhes') {
             $id = $_POST['id'];
             
@@ -65,8 +69,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             $response = ['sucesso' => true, 'dados' => ['variacoes' => $variacoes, 'servicos' => $servicos]];
         }
 
-        // 3. SALVAR PRODUTO
+        // --- 3. SALVAR PRODUTO ---
         elseif ($action === 'salvar') {
+            // CSRF Check
+            if (!verificarTokenCSRF($_POST['csrf_token'] ?? '')) throw new Exception("Token inválido.");
+
             $id = $_POST['id'] ?? '';
             $nome = $_POST['nome'];
             $categoria = $_POST['categoria'];
@@ -90,12 +97,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                     $msg = 'Produto criado!';
                 }
 
+                // Atualiza Serviços
                 $pdo->prepare("DELETE FROM produtos_servico WHERE id_produto = ?")->execute([$produto_id]);
                 if (!empty($servicos)) {
                     $stmtIns = $pdo->prepare("INSERT INTO produtos_servico (id_produto, id_servico) VALUES (?, ?)");
                     foreach ($servicos as $servico_id) $stmtIns->execute([$produto_id, $servico_id]);
                 }
 
+                // Atualiza Variações
                 $pdo->prepare("DELETE FROM produtos_variacoes WHERE id_produto = ?")->execute([$produto_id]);
                 if (!empty($variacoes)) {
                     $stmtVar = $pdo->prepare("INSERT INTO produtos_variacoes (id_produto, nome_variacao, fator_multiplicador, ordem) VALUES (?, ?, ?, ?)");
@@ -117,62 +126,109 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             }
         }
 
-        // 4. EXCLUIR PRODUTO
+        // --- 4. EXCLUIR PRODUTO (Com verificação de Pedidos) ---
         elseif ($action === 'excluir') {
+            if (!verificarTokenCSRF($_POST['csrf_token'] ?? '')) throw new Exception("Token inválido.");
+            
             $id = $_POST['id'];
+
+            // TRAVA DE SEGURANÇA ORIGINAL: Verifica se já foi vendido
+            $stmtCheck = $pdo->prepare("SELECT COUNT(*) FROM itens_pedido WHERE id_produto = ?");
+            $stmtCheck->execute([$id]);
+            
+            if ($stmtCheck->fetchColumn() > 0) {
+                throw new Exception('Não é possível excluir este produto pois ele já possui pedidos vinculados. Tente inativá-lo.');
+            }
+
             $pdo->beginTransaction();
             try {
                 $pdo->prepare("DELETE FROM produtos_variacoes WHERE id_produto = ?")->execute([$id]);
                 $pdo->prepare("DELETE FROM produtos_servico WHERE id_produto = ?")->execute([$id]);
                 $stmt = $pdo->prepare("DELETE FROM produtos WHERE id = ?");
                 $stmt->execute([$id]);
+                
                 $pdo->commit();
                 $response = ['sucesso' => true, 'mensagem' => 'Produto excluído com sucesso!'];
             } catch (PDOException $e) {
                 $pdo->rollBack();
-                if ($e->getCode() == '23000') {
-                    $response['mensagem'] = 'Não é possível excluir este produto pois ele já possui vendas registradas. Prefira inativá-lo.';
-                } else {
-                    $response['mensagem'] = 'Erro ao excluir: ' . $e->getMessage();
-                }
+                throw $e;
             }
         }
 
-        // 5. LISTAS AUXILIARES
+        // --- 5. LISTAS AUXILIARES ---
         elseif ($action === 'listar_servicos_disponiveis') {
             $stmt = $pdo->query("SELECT id, nome FROM servicos ORDER BY nome");
             $response = ['sucesso' => true, 'dados' => $stmt->fetchAll(PDO::FETCH_ASSOC)];
         }
         
-        // 6. LISTAR CATEGORIAS (GRUPOS)
+        // --- 6. LISTAR CATEGORIAS (GRUPOS) ---
         elseif ($action === 'listar_grupos') {
             $stmt = $pdo->query("SELECT * FROM grupos ORDER BY nome");
             $response = ['sucesso' => true, 'dados' => $stmt->fetchAll(PDO::FETCH_ASSOC)];
         }
         
-        // 7. SALVAR CATEGORIA (GRUPO)
+        // --- 7. SALVAR CATEGORIA (NOVO: Cria ou Edita) ---
         elseif ($action === 'salvar_grupo') {
-            $nome = $_POST['nome_grupo'];
-            $check = $pdo->prepare("SELECT id FROM grupos WHERE nome = ?");
-            $check->execute([$nome]);
-            if($check->rowCount() > 0) throw new Exception("Esta categoria já existe!");
+            if (!verificarTokenCSRF($_POST['csrf_token'] ?? '')) throw new Exception("Token inválido.");
+
+            $id = $_POST['id_grupo'] ?? ''; // ID opcional para edição
+            $nome = trim($_POST['nome_grupo']);
             
-            $stmt = $pdo->prepare("INSERT INTO grupos (nome) VALUES (?)");
-            $stmt->execute([$nome]);
-            $response = ['sucesso' => true, 'mensagem' => 'Categoria criada com sucesso!'];
+            if (empty($nome)) throw new Exception("Nome da categoria é obrigatório.");
+
+            $pdo->beginTransaction();
+            try {
+                if ($id) {
+                    // EDIÇÃO
+                    // 1. Busca nome antigo
+                    $stmtOld = $pdo->prepare("SELECT nome FROM grupos WHERE id = ?");
+                    $stmtOld->execute([$id]);
+                    $nomeAntigo = $stmtOld->fetchColumn();
+
+                    // 2. Atualiza Grupo
+                    $stmt = $pdo->prepare("UPDATE grupos SET nome = ? WHERE id = ?");
+                    $stmt->execute([$nome, $id]);
+
+                    // 3. Atualiza Produtos (Cascata Manual para manter integridade)
+                    if ($nomeAntigo && $nomeAntigo !== $nome) {
+                        $stmtProd = $pdo->prepare("UPDATE produtos SET categoria = ? WHERE categoria = ?");
+                        $stmtProd->execute([$nome, $nomeAntigo]);
+                    }
+                    $msg = 'Categoria atualizada com sucesso!';
+                } else {
+                    // CRIAÇÃO
+                    // Verifica duplicidade apenas na criação
+                    $check = $pdo->prepare("SELECT id FROM grupos WHERE nome = ?");
+                    $check->execute([$nome]);
+                    if($check->rowCount() > 0) throw new Exception("Esta categoria já existe!");
+                    
+                    $stmt = $pdo->prepare("INSERT INTO grupos (nome) VALUES (?)");
+                    $stmt->execute([$nome]);
+                    $msg = 'Categoria criada com sucesso!';
+                }
+                
+                $pdo->commit();
+                $response = ['sucesso' => true, 'mensagem' => $msg];
+            } catch (Exception $e) {
+                $pdo->rollBack();
+                throw $e;
+            }
         }
 
-        // 8. EXCLUIR CATEGORIA (GRUPO)
+        // --- 8. EXCLUIR CATEGORIA (Com Verificação de Produtos) ---
         elseif ($action === 'excluir_grupo') {
-            $id = $_POST['id'];
+            if (!verificarTokenCSRF($_POST['csrf_token'] ?? '')) throw new Exception("Token inválido.");
 
+            $id = $_POST['id'];
+            
+            // Busca o nome para verificar vínculo nos produtos
             $stmt = $pdo->prepare("SELECT nome FROM grupos WHERE id = ?");
             $stmt->execute([$id]);
             $grupo = $stmt->fetch(PDO::FETCH_ASSOC);
 
             if (!$grupo) throw new Exception("Categoria não encontrada.");
 
-            // Verifica vínculo pelo NOME da categoria
+            // TRAVA DE SEGURANÇA: Verifica se tem produtos nesta categoria
             $check = $pdo->prepare("SELECT COUNT(*) FROM produtos WHERE categoria = ?");
             $check->execute([$grupo['nome']]);
             
@@ -187,9 +243,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
         }
 
     } catch (Exception $e) {
+        if ($pdo->inTransaction()) $pdo->rollBack();
         $response['mensagem'] = 'Erro: ' . $e->getMessage();
     }
     
     echo json_encode($response);
     exit;
 }
+?>

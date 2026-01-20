@@ -1,65 +1,129 @@
 <?php
 /**
- * BARATÃO ASSADOS - RESETAR SENHA
- * 
- * Página para resetar a senha
- * Usa o mesmo CSS e layout do login
+ * BARATÃO ASSADOS - NOVA SENHA
+ * Versão: 22.2 - Fix JSON Response (Output Buffering)
  */
 
-session_start();
-require_once 'config/database.php';
+// 1. Inicia o Buffer de Saída (Segura qualquer HTML/Espaço acidental)
+ob_start();
 
-if (isset($_SESSION['usuario_id'])) {
-    header('Location: index.php');
+if (session_status() === PHP_SESSION_NONE) { session_start(); }
+
+define('BASE_DIR', __DIR__);
+
+// Includes
+require_once BASE_DIR . '/config/database.php';
+require_once BASE_DIR . '/includes/logger.php';
+require_once BASE_DIR . '/includes/security.php';
+require_once BASE_DIR . '/includes/config_empresa.php';
+require_once BASE_DIR . '/includes/reset-senha-functions.php';
+
+// Configuração de Erros
+if (!defined('DEV_MODE')) define('DEV_MODE', true);
+
+// --- VERIFICAÇÃO DE SEGURANÇA ---
+if (empty($_SESSION['reset_token_valido']) || empty($_SESSION['reset_usuario_id'])) {
+    // Se for requisição AJAX, retorna JSON de erro em vez de redirecionar HTML
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        ob_clean(); // Limpa buffer
+        header('Content-Type: application/json');
+        echo json_encode(['sucesso' => false, 'mensagem' => 'Sessão expirada. Recomece o processo.']);
+        exit;
+    }
+    header('Location: validar-token.php');
     exit;
 }
+
+$csrfToken = gerarTokenCSRF();
+$nonce = bin2hex(random_bytes(16));
+
+// --- API BACKEND (AJAX) ---
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
+    // 2. Limpa qualquer lixo que tenha sido gerado antes (HTML, Warnings, Espaços)
+    ob_clean(); 
+    header('Content-Type: application/json');
+    
+    $response = ['sucesso' => false, 'mensagem' => 'Erro desconhecido.'];
+
+    // Validação CSRF
+    if (!isset($_POST['csrf_token']) || !hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'])) {
+        echo json_encode(['sucesso' => false, 'mensagem' => 'Sessão expirada. Atualize a página.']);
+        exit;
+    }
+
+    try {
+        if ($_POST['action'] === 'redefinir_senha') {
+            $novaSenha = $_POST['nova_senha'] ?? '';
+            $confirmaSenha = $_POST['confirmar_senha'] ?? '';
+            $token = $_SESSION['reset_token_valido'];
+
+            if (strlen($novaSenha) < 6) throw new Exception("A senha deve ter no mínimo 6 caracteres.");
+            if ($novaSenha !== $confirmaSenha) throw new Exception("As senhas não coincidem.");
+
+            // Chama a função de reset
+            $resultado = resetarSenha($pdo, $token, $novaSenha);
+
+            if ($resultado['sucesso']) {
+                // Limpa as sessões de recuperação
+                unset($_SESSION['reset_token_valido']);
+                unset($_SESSION['reset_usuario_id']);
+                
+                $response = [
+                    'sucesso' => true, 
+                    'mensagem' => 'Senha alterada com sucesso!',
+                    'redirect' => 'index.php'
+                ];
+            } else {
+                throw new Exception($resultado['mensagem']);
+            }
+        }
+    } catch (Exception $e) {
+        $response['mensagem'] = $e->getMessage();
+    }
+
+    // Envia o JSON limpo
+    echo json_encode($response);
+    exit; // 3. Mata o script aqui para não imprimir o HTML abaixo
+}
+
+// Se chegou aqui, libera o buffer para mostrar o HTML
+ob_end_flush();
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nova Senha - <?php echo htmlspecialchars($empresaConfig['nome']); ?></title>
     <link rel="stylesheet" href="css/style_login.css" />
-    <link
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <title>Resetar Senha - Baratão Assados</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body>
+    <div id="app-data" data-csrf-token="<?php echo $csrfToken; ?>"></div>
     <div class="background-animation"></div>
 
     <section class="principal">
       <div class="container">
-        <!-- Logo/Branding Area -->
         <div class="logo-area">
-          <div class="logo-icon">
-            <i class="fas fa-key"></i>
-          </div>
-          <h1 class="brand-name">Baratão Assados</h1>
+            <?php if (!empty($empresaConfig['logo']) && file_exists($empresaConfig['logo'])): ?>
+                <img src="<?php echo htmlspecialchars($empresaConfig['logo']); ?>" alt="Logo" class="logo-img" style="max-width: 150px; margin-bottom: 15px; border-radius: 50%; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+            <?php else: ?>
+                <div class="logo-icon"><i class="fas fa-key"></i></div>
+            <?php endif; ?>
+            <h1 class="brand-name"><?php echo htmlspecialchars($empresaConfig['nome']); ?></h1>
         </div>
 
         <div class="login-card">
           <h2>Nova Senha</h2>
           <p class="subtitle">Crie uma nova senha para sua conta</p>
 
-          <div id="notificacao"></div>
-
           <form class="formulario" id="formSenha" novalidate>
             <div class="input-group">
               <div class="input-wrapper">
                 <i class="fas fa-lock icon-input"></i>
-                <input
-                  type="password"
-                  id="nova_senha"
-                  name="nova_senha"
-                  placeholder="Digite sua nova senha"
-                  required
-                />
+                <input type="password" id="nova_senha" name="nova_senha" placeholder="Digite sua nova senha" required minlength="6"/>
                 <i class="fas fa-eye toggle-password" id="togglePassword1"></i>
               </div>
             </div>
@@ -67,320 +131,139 @@ if (isset($_SESSION['usuario_id'])) {
             <div class="input-group">
               <div class="input-wrapper">
                 <i class="fas fa-lock icon-input"></i>
-                <input
-                  type="password"
-                  id="confirmar_senha"
-                  name="confirmar_senha"
-                  placeholder="Confirme sua senha"
-                  required
-                />
+                <input type="password" id="confirmar_senha" name="confirmar_senha" placeholder="Confirme sua senha" required minlength="6"/>
                 <i class="fas fa-eye toggle-password" id="togglePassword2"></i>
               </div>
             </div>
 
-            <button
-              type="button"
-              id="btnResetar"
-              class="btn-login"
-              onclick="App.resetarSenha()"
-            >
+            <button type="submit" id="btnResetar" class="btn-login">
               <span>Resetar Senha</span>
               <i class="fas fa-arrow-right"></i>
             </button>
 
-            <div class="divider">
-              <span>ou</span>
-            </div>
+            <div class="divider"><span>ou</span></div>
 
-            <button
-              type="button"
-              class="btn-register"
-              onclick="window.location.href='login.php'"
-            >
-              <i class="fas fa-arrow-left"></i>
-              Voltar ao Login
+            <button type="button" class="btn-register" id="btnVoltar">
+              <i class="fas fa-arrow-left"></i> Voltar ao Login
             </button>
           </form>
         </div>
       </div>
 
-      <!-- Seção de Contatos Modernizada -->
       <div class="contatos-section">
         <p class="contatos-title">Onde nos encontrar</p>
         <div class="contatos">
-          <a
-            href="https://www.instagram.com/barataoassados/"
-            target="_blank"
-            rel="noopener"
-            class="social-link instagram"
-          >
-            <i class="fab fa-instagram"></i>
-            <span>Instagram</span>
-          </a>
-          <a
-            href="https://wa.me/5500000000000"
-            target="_blank"
-            rel="noopener"
-            class="social-link whatsapp"
-          >
-            <i class="fab fa-whatsapp"></i>
-            <span>WhatsApp</span>
-          </a>
-          <a
-            href="https://www.google.com/maps/dir//Esquina+com+-+Rua+Argentina,+Av.+Palestina+-+Boa+Vista,+An%C3%A1polis+-+GO,+75083-265/@-16.2866407,-48.9505168,15z/data=!4m8!4m7!1m0!1m5!1m1!1s0x935ea58d3281efbb:0xc0032903d5f4b994!2m2!1d-48.9447717!2d-16.3046717?entry=ttu&g_ep=EgoyMDI1MTIwMi4wIKXMDSoASAFQAw%3D%3D"
-            target="_blank"
-            rel="noopener"
-            class="social-link location"
-          >
-            <i class="fas fa-map-marker-alt"></i>
-            <span>Localização</span>
-          </a>
+          <?php if (!empty($empresaConfig['instagram'])): ?>
+          <a href="<?php echo htmlspecialchars($empresaConfig['instagram']); ?>" target="_blank" class="social-link instagram"><i class="fab fa-instagram"></i><span>Instagram</span></a>
+          <?php endif; ?>
+          <?php if (!empty($empresaConfig['whatsapp'])): ?>
+          <a href="<?php echo getWhatsappLink($empresaConfig['whatsapp']); ?>" target="_blank" class="social-link whatsapp"><i class="fab fa-whatsapp"></i><span>WhatsApp</span></a>
+          <?php endif; ?>
+          <?php if (!empty($empresaConfig['facebook'])): ?>
+          <a href="<?php echo htmlspecialchars($empresaConfig['facebook']); ?>" target="_blank" class="social-link facebook"><i class="fab fa-facebook"></i><span>Facebook</span></a>
+          <?php endif; ?>
         </div>
       </div>
     </section>
 
-    <script>
-      // ==================== MÓDULO DE NOTIFICAÇÕES ====================
-      const NotificationModule = (() => {
-          const show = (message, type = 'info', duration = 3000) => {
-              const notificacao = document.getElementById('notificacao');
-              if (!notificacao) return;
-              
-              notificacao.innerHTML = `
-                  <div class="alert alert-${type}">
-                      <strong>${message}</strong>
-                      <button type="button" class="btn-close" onclick="this.parentElement.parentElement.innerHTML = ''"></button>
-                  </div>
-              `;
-              
-              if (duration) {
-                  setTimeout(() => {
-                      notificacao.innerHTML = '';
-                  }, duration);
-              }
-          };
-
-          return {
-              success: (msg, duration = 3000) => show(msg, 'success', duration),
-              error: (msg, duration = 3000) => show(msg, 'error', duration),
-              warning: (msg, duration = 3000) => show(msg, 'warning', duration),
-              info: (msg, duration = 3000) => show(msg, 'info', duration)
-          };
-      })();
-
-      // ==================== MÓDULO DE VALIDAÇÃO ====================
-      const ValidationModule = (() => {
-        "use strict";
-
-        const validatePassword = (password) => {
-          const minLength = 6;
-          const hasNumber = /\d/.test(password);
-          const hasLetter = /[a-zA-Z]/.test(password);
-
-          if (password.length < minLength) {
-            return {
-              valid: false,
-              message: `Senha deve ter pelo menos ${minLength} caracteres`,
-            };
-          }
-
-          if (!hasNumber || !hasLetter) {
-            return {
-              valid: false,
-              message: "Senha deve conter pelo menos uma letra e um número",
-            };
-          }
-
-          return {
-            valid: true,
-            message: "Senha válida",
-          };
-        };
-
-        return {
-          validatePassword,
-        };
-      })();
-
-      // ==================== MÓDULO DE INTERFACE ====================
+    <script nonce="<?php echo $nonce; ?>">
       const UIModule = (() => {
         "use strict";
-
         const setupPasswordToggle = () => {
-          const toggleButton1 = document.getElementById("togglePassword1");
-          const toggleButton2 = document.getElementById("togglePassword2");
-          const passwordInput1 = document.getElementById("nova_senha");
-          const passwordInput2 = document.getElementById("confirmar_senha");
+          const toggle = (btn, input) => {
+             const type = input.getAttribute("type") === "password" ? "text" : "password";
+             input.setAttribute("type", type);
+             btn.classList.toggle("fa-eye");
+             btn.classList.toggle("fa-eye-slash");
+          };
+          const t1 = document.getElementById("togglePassword1");
+          const i1 = document.getElementById("nova_senha");
+          if(t1 && i1) t1.addEventListener("click", () => toggle(t1, i1));
 
-          if (toggleButton1 && passwordInput1) {
-            toggleButton1.addEventListener("click", function () {
-              const type = passwordInput1.getAttribute("type") === "password" ? "text" : "password";
-              passwordInput1.setAttribute("type", type);
-              this.classList.toggle("fa-eye");
-              this.classList.toggle("fa-eye-slash");
-            });
-          }
-
-          if (toggleButton2 && passwordInput2) {
-            toggleButton2.addEventListener("click", function () {
-              const type = passwordInput2.getAttribute("type") === "password" ? "text" : "password";
-              passwordInput2.setAttribute("type", type);
-              this.classList.toggle("fa-eye");
-              this.classList.toggle("fa-eye-slash");
-            });
-          }
+          const t2 = document.getElementById("togglePassword2");
+          const i2 = document.getElementById("confirmar_senha");
+          if(t2 && i2) t2.addEventListener("click", () => toggle(t2, i2));
         };
-
-        const setupInputAnimations = () => {
-          document.querySelectorAll(".input-wrapper input").forEach((input) => {
-            input.addEventListener("focus", function () {
-              this.parentElement.classList.add("focused");
-            });
-
-            input.addEventListener("blur", function () {
-              if (!this.value) {
-                this.parentElement.classList.remove("focused");
-              }
-            });
-          });
-        };
-
-        const validateForm = () => {
-          const senhaInput = document.getElementById("nova_senha");
-          const confirmarInput = document.getElementById("confirmar_senha");
-
-          if (!senhaInput || !confirmarInput) {
-            NotificationModule.error("Campos de senha não encontrados");
-            return false;
-          }
-
-          const senha = senhaInput.value.trim();
-          const confirmar = confirmarInput.value.trim();
-
-          if (!senha || !confirmar) {
-            NotificationModule.error("Por favor, preencha todos os campos");
-            return false;
-          }
-
-          // Validação da senha
-          const passwordValidation = ValidationModule.validatePassword(senha);
-          if (!passwordValidation.valid) {
-            NotificationModule.error(passwordValidation.message);
-            senhaInput.focus();
-            return false;
-          }
-
-          if (senha !== confirmar) {
-            NotificationModule.error("As senhas não conferem");
-            confirmarInput.focus();
-            return false;
-          }
-
-          return true;
-        };
-
-        return {
-          setupPasswordToggle,
-          setupInputAnimations,
-          validateForm,
-        };
+        return { setupPasswordToggle };
       })();
 
-      // ==================== MÓDULO PRINCIPAL ====================
       const App = (() => {
           "use strict";
-
-          const resetarSenha = async () => {
-              const token = localStorage.getItem('reset_token_validado');
+          const handleReset = async (e) => {
+              e.preventDefault();
               const senhaInput = document.getElementById("nova_senha");
               const confirmarInput = document.getElementById("confirmar_senha");
               const btnResetar = document.getElementById("btnResetar");
+              const csrf = document.getElementById('app-data').dataset.csrfToken;
 
-              // Verificar se tem token
-              if (!token) {
-                  NotificationModule.error('❌ Token não encontrado. Comece novamente!');
-                  setTimeout(() => {
-                      window.location.href = 'esqueci-senha.php';
-                  }, 2000);
+              const senha = senhaInput.value;
+              const confirma = confirmarInput.value;
+
+              if (senha.length < 6) {
+                  Swal.fire('Atenção', 'A senha deve ter no mínimo 6 caracteres.', 'warning');
                   return;
               }
-
-              if (!UIModule.validateForm()) {
+              if (senha !== confirma) {
+                  Swal.fire('Erro', 'As senhas não coincidem.', 'error');
                   return;
               }
 
               try {
                   btnResetar.disabled = true;
-                  btnResetar.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Aguarde...';
+                  btnResetar.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Salvando...';
 
                   const formData = new FormData();
-                  formData.append('token', token);
-                  formData.append('nova_senha', senhaInput.value);
-                  formData.append('confirmar_senha', confirmarInput.value);
+                  formData.append('action', 'redefinir_senha');
+                  formData.append('nova_senha', senha);
+                  formData.append('confirmar_senha', confirma);
+                  formData.append('csrf_token', csrf);
 
-                  const response = await fetch('api/reset-senha.php?acao=resetar-senha', {
+                  const response = await fetch('resetar-senha.php', {
                       method: 'POST',
                       body: formData
                   });
 
-                  const data = await response.json();
+                  // Tenta converter para texto primeiro para debug se falhar o JSON
+                  const text = await response.text();
+                  let data;
+                  try {
+                      data = JSON.parse(text);
+                  } catch (e) {
+                      console.error("Erro JSON:", text); // Mostra o erro no console
+                      throw new Error("Erro no servidor. Verifique o console.");
+                  }
 
                   if (data.sucesso) {
-                      // Limpar localStorage
-                      localStorage.removeItem('reset_token');
-                      localStorage.removeItem('reset_token_validado');
-
-                      NotificationModule.success('✅ ' + data.mensagem);
-                      
-                      setTimeout(() => {
-                          window.location.href = 'login.php';
-                      }, 2000);
-
+                      Swal.fire({
+                          icon: 'success',
+                          title: 'Sucesso!',
+                          text: data.mensagem,
+                          showConfirmButton: false,
+                          timer: 2000
+                      }).then(() => {
+                          window.location.href = data.redirect;
+                      });
                   } else {
-                      NotificationModule.error('❌ ' + data.mensagem);
-                      btnResetar.disabled = false;
-                      btnResetar.innerHTML = '<span>Resetar Senha</span><i class="fas fa-arrow-right"></i>';
+                      throw new Error(data.mensagem);
                   }
 
               } catch (error) {
-                  console.error('Erro:', error);
-                  NotificationModule.error('❌ Erro ao processar. Tente novamente!');
+                  Swal.fire('Erro', error.message, 'error');
                   btnResetar.disabled = false;
                   btnResetar.innerHTML = '<span>Resetar Senha</span><i class="fas fa-arrow-right"></i>';
               }
           };
 
           const init = () => {
-              try {
-                  // Verificar se tem token ao carregar
-                  const token = localStorage.getItem('reset_token_validado');
-                  if (!token) {
-                      NotificationModule.warning('⚠️ Você precisa validar o código primeiro!');
-                      setTimeout(() => {
-                          window.location.href = 'validar-token.php';
-                      }, 2000);
-                      return;
-                  }
-
-                  UIModule.setupPasswordToggle();
-                  UIModule.setupInputAnimations();
-                  console.log("🚀 Página de Resetar Senha inicializada!");
-              } catch (error) {
-                  console.error("❌ Erro:", error);
-                  NotificationModule.error("Erro ao carregar a página.");
-              }
+              UIModule.setupPasswordToggle();
+              const form = document.getElementById('formSenha');
+              if(form) form.addEventListener('submit', handleReset);
+              const btnVoltar = document.getElementById('btnVoltar');
+              if(btnVoltar) btnVoltar.addEventListener('click', () => window.location.href = 'index.php');
           };
-
-          return {
-              init,
-              resetarSenha,
-          };
+          return { init };
       })();
-
-      // ==================== INICIALIZAÇÃO ====================
-      document.addEventListener("DOMContentLoaded", () => {
-          App.init();
-      });
+      document.addEventListener("DOMContentLoaded", App.init);
     </script>
 </body>
 </html>

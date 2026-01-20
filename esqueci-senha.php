@@ -1,360 +1,169 @@
 <?php
 /**
- * BARATÃO ASSADOS - ESQUECI MINHA SENHA
- * 
- * Página para solicitar recuperação de senha
- * Mantém o mesmo padrão visual do login
+ * BARATÃO ASSADOS - RECUPERAÇÃO DE SENHA
+ * Versão: 22.0 - Híbrido (API + Link Fallback)
  */
 
-session_start();
-require_once 'config/database.php';
+if (session_status() === PHP_SESSION_NONE) { session_start(); }
 
-// Se já está autenticado, redireciona para home
+define('BASE_DIR', __DIR__);
+
+require_once BASE_DIR . '/config/database.php';
+require_once BASE_DIR . '/includes/logger.php';
+require_once BASE_DIR . '/includes/security.php';
+require_once BASE_DIR . '/includes/config_empresa.php';
+require_once BASE_DIR . '/includes/reset-senha-functions.php';
+
+// Configuração de Erros
+if (!defined('DEV_MODE')) define('DEV_MODE', true);
+if (DEV_MODE) { error_reporting(E_ALL); ini_set('display_errors', 1); } 
+else { error_reporting(0); ini_set('display_errors', 0); }
+
+Logger::setLogFile(BASE_DIR . '/logs/auth.log');
+
+// --- REDIRECIONAMENTO INTELIGENTE ---
 if (isset($_SESSION['usuario_id'])) {
-    header('Location: index.php');
+    $tipoUsuario = $_SESSION['usuario_tipo'] ?? 'Cliente';
+    if (in_array($tipoUsuario, ['Admin', 'Funcionario'])) { header('Location: dashboard.php'); } 
+    else { header('Location: index.php'); }
     exit;
 }
+
+$csrfToken = gerarTokenCSRF();
+$nonce = bin2hex(random_bytes(16));
+
+// --- API BACKEND (AJAX) ---
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
+    header('Content-Type: application/json');
+    $response = ['sucesso' => false, 'mensagem' => 'Erro desconhecido.'];
+
+    if (!isset($_POST['csrf_token']) || !hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'])) {
+        echo json_encode(['sucesso' => false, 'mensagem' => 'Sessão expirada.']);
+        exit;
+    }
+
+    try {
+        if ($_POST['action'] === 'solicitar_token') {
+            $cpf = preg_replace('/[^0-9]/', '', $_POST['cpf'] ?? '');
+            if (strlen($cpf) !== 11) throw new Exception("CPF inválido.");
+
+            // 1. Busca usuário
+            $stmt = $pdo->prepare("SELECT id, nome, telefone FROM usuarios WHERE cpf = ? AND ativo = 1");
+            $stmt->execute([$cpf]);
+            $user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if ($user) {
+                $token = gerarToken();
+                $telFormatado = validarNumero($user['telefone']);
+                
+                if (!$telFormatado) throw new Exception("Telefone inválido no cadastro.");
+
+                // 2. Salva Token
+                if (criarTokenReset($pdo, $user['id'], $cpf, $token, $telFormatado)) {
+                    
+                    // 3. Envia (Tenta API -> Cai no Link)
+                    $resultadoEnvio = enviarTokenRecuperacao($telFormatado, $token, $user['nome']);
+                    
+                    $response = [
+                        'sucesso' => true,
+                        'mensagem' => $resultadoEnvio['mensagem'],
+                        'redirect' => 'validar-token.php?cpf=' . $cpf
+                    ];
+
+                    // Se foi manual (fallback), manda o link para o front abrir
+                    if ($resultadoEnvio['tipo'] === 'manual') {
+                        $response['link_whatsapp'] = $resultadoEnvio['link'];
+                        $response['mensagem'] = 'Código gerado! Clique para enviar no WhatsApp.';
+                    }
+
+                } else {
+                    throw new Exception("Erro ao salvar token.");
+                }
+            } else {
+                throw new Exception("CPF não encontrado ou inativo.");
+            }
+        }
+    } catch (Exception $e) {
+        $response['mensagem'] = $e->getMessage();
+    }
+    echo json_encode($response);
+    exit;
+}
+
+// CSP Header
+header("Content-Security-Policy: default-src 'self'; script-src 'self' 'nonce-{$nonce}' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; connect-src 'self';");
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Recuperar Senha - <?php echo htmlspecialchars($empresaConfig['nome']); ?></title>
     <link rel="stylesheet" href="css/style_login.css" />
-    <link
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <title>Esqueci Minha Senha - Baratão Assados</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body>
+    <div id="app-data" data-csrf-token="<?php echo $csrfToken; ?>"></div>
     <div class="background-animation"></div>
 
     <section class="principal">
       <div class="container">
-        <!-- Logo/Branding Area -->
         <div class="logo-area">
-          <div class="logo-icon">
-            <i class="fas fa-lock"></i>
-          </div>
-          <h1 class="brand-name">Baratão Assados</h1>
+            <?php if (!empty($empresaConfig['logo']) && file_exists($empresaConfig['logo'])): ?>
+                <img src="<?php echo htmlspecialchars($empresaConfig['logo']); ?>" alt="Logo" class="logo-img" style="max-width: 150px; margin-bottom: 15px; border-radius: 50%; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+            <?php else: ?>
+                <div class="logo-icon"><i class="fas fa-lock"></i></div>
+            <?php endif; ?>
+            <h1 class="brand-name"><?php echo htmlspecialchars($empresaConfig['nome']); ?></h1>
         </div>
 
         <div class="login-card">
           <h2>Recuperar Senha</h2>
           <p class="subtitle">Digite seu CPF para receber um código</p>
 
-          <div id="notificacao"></div>
-
-          <form class="formulario" id="formCPF" novalidate>
+          <form class="formulario" id="formRecuperacao" novalidate>
             <div class="input-group">
               <div class="input-wrapper">
                 <i class="fas fa-id-card icon-input"></i>
-                <input
-                  type="text"
-                  id="cpf"
-                  name="cpf"
-                  placeholder="Digite seu CPF"
-                  inputmode="numeric"
-                  maxlength="14"
-                  required
-                />
+                <input type="text" id="cpf" name="cpf" placeholder="Digite seu CPF" inputmode="numeric" maxlength="14" required autocomplete="off" />
               </div>
             </div>
 
-            <button
-              type="button"
-              id="btnSolicitar"
-              class="btn-login"
-              onclick="App.solicitarToken()"
-            >
+            <button type="submit" id="btnSolicitar" class="btn-login">
               <span>Solicitar Código</span>
               <i class="fas fa-arrow-right"></i>
             </button>
 
-            <div class="divider">
-              <span>ou</span>
-            </div>
+            <div class="divider"><span>ou</span></div>
 
-            <button
-              type="button"
-              class="btn-register"
-              onclick="window.location.href='login.php'"
-            >
-              <i class="fas fa-arrow-left"></i>
-              Voltar ao Login
+            <button type="button" class="btn-register" id="btnVoltar">
+              <i class="fas fa-arrow-left"></i> Voltar ao Login
             </button>
           </form>
         </div>
       </div>
 
-      <!-- Seção de Contatos Modernizada -->
       <div class="contatos-section">
         <p class="contatos-title">Onde nos encontrar</p>
         <div class="contatos">
-          <a
-            href="https://www.instagram.com/barataoassados/"
-            target="_blank"
-            rel="noopener"
-            class="social-link instagram"
-          >
-            <i class="fab fa-instagram"></i>
-            <span>Instagram</span>
-          </a>
-          <a
-            href="https://wa.me/5500000000000"
-            target="_blank"
-            rel="noopener"
-            class="social-link whatsapp"
-          >
-            <i class="fab fa-whatsapp"></i>
-            <span>WhatsApp</span>
-          </a>
-          <a
-            href="https://www.google.com/maps/dir//Esquina+com+-+Rua+Argentina,+Av.+Palestina+-+Boa+Vista,+An%C3%A1polis+-+GO,+75083-265/@-16.2866407,-48.9505168,15z/data=!4m8!4m7!1m0!1m5!1m1!1s0x935ea58d3281efbb:0xc0032903d5f4b994!2m2!1d-48.9447717!2d-16.3046717?entry=ttu&g_ep=EgoyMDI1MTIwMi4wIKXMDSoASAFQAw%3D%3D"
-            target="_blank"
-            rel="noopener"
-            class="social-link location"
-          >
-            <i class="fas fa-map-marker-alt"></i>
-            <span>Localização</span>
-          </a>
+          <?php if (!empty($empresaConfig['instagram'])): ?>
+          <a href="<?php echo htmlspecialchars($empresaConfig['instagram']); ?>" target="_blank" class="social-link instagram"><i class="fab fa-instagram"></i><span>Instagram</span></a>
+          <?php endif; ?>
+          <?php if (!empty($empresaConfig['whatsapp'])): ?>
+          <a href="<?php echo getWhatsappLink($empresaConfig['whatsapp']); ?>" target="_blank" class="social-link whatsapp"><i class="fab fa-whatsapp"></i><span>WhatsApp</span></a>
+          <?php endif; ?>
+          <?php if (!empty($empresaConfig['facebook'])): ?>
+          <a href="<?php echo htmlspecialchars($empresaConfig['facebook']); ?>" target="_blank" class="social-link facebook"><i class="fab fa-facebook"></i><span>Facebook</span></a>
+          <?php endif; ?>
         </div>
       </div>
     </section>
 
-    <script>
-      // ==================== MÓDULO DE NOTIFICAÇÕES ====================
-      const NotificationModule = (() => {
-          const show = (message, type = 'info', duration = 3000) => {
-              const notificacao = document.getElementById('notificacao');
-              if (!notificacao) return;
-              
-              notificacao.innerHTML = `
-                  <div class="alert alert-${type}">
-                      <strong>${message}</strong>
-                      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                  </div>
-              `;
-              
-              if (duration) {
-                  setTimeout(() => {
-                      notificacao.innerHTML = '';
-                  }, duration);
-              }
-          };
-
-          return {
-              success: (msg, duration = 3000) => show(msg, 'success', duration),
-              error: (msg, duration = 3000) => show(msg, 'error', duration),
-              warning: (msg, duration = 3000) => show(msg, 'warning', duration),
-              info: (msg, duration = 3000) => show(msg, 'info', duration)
-          };
-      })();
-
-      // ==================== MÓDULO DE VALIDAÇÃO ====================
-      const ValidationModule = (() => {
-        "use strict";
-
-        const validateCPF = (cpf) => {
-          cpf = cpf.replace(/\D/g, "");
-
-          if (cpf.length !== 11) return false;
-
-          if (/^(\d)\1{10}$/.test(cpf)) return false;
-
-          let sum = 0;
-          for (let i = 0; i < 9; i++) {
-            sum += parseInt(cpf.charAt(i)) * (10 - i);
-          }
-
-          let remainder = (sum * 10) % 11;
-          if (remainder === 10 || remainder === 11) remainder = 0;
-          if (remainder !== parseInt(cpf.charAt(9))) return false;
-
-          sum = 0;
-          for (let i = 0; i < 10; i++) {
-            sum += parseInt(cpf.charAt(i)) * (11 - i);
-          }
-
-          remainder = (sum * 10) % 11;
-          if (remainder === 10 || remainder === 11) remainder = 0;
-          if (remainder !== parseInt(cpf.charAt(10))) return false;
-
-          return true;
-        };
-
-        return {
-          validateCPF,
-        };
-      })();
-
-      // ==================== MÓDULO DE INTERFACE ====================
-      const UIModule = (() => {
-        "use strict";
-
-        const setupCPFFormatting = () => {
-          const cpfInput = document.getElementById("cpf");
-
-          if (cpfInput) {
-            cpfInput.addEventListener("input", function (e) {
-              let value = e.target.value.replace(/\D/g, "");
-              if (value.length > 11) value = value.slice(0, 11);
-              value = value.replace(
-                /(\d{3})(\d{3})(\d{3})(\d{2})/,
-                "$1.$2.$3-$4"
-              );
-              e.target.value = value;
-            });
-          }
-        };
-
-        const setupInputAnimations = () => {
-          document.querySelectorAll(".input-wrapper input").forEach((input) => {
-            input.addEventListener("focus", function () {
-              this.parentElement.classList.add("focused");
-            });
-
-            input.addEventListener("blur", function () {
-              if (!this.value) {
-                this.parentElement.classList.remove("focused");
-              }
-            });
-          });
-        };
-
-        const validateForm = () => {
-          const cpfInput = document.getElementById("cpf");
-
-          if (!cpfInput) {
-            NotificationModule.error("Campo CPF não encontrado");
-            return false;
-          }
-
-          const cpf = cpfInput.value.trim();
-
-          if (!cpf) {
-            NotificationModule.error("Por favor, digite seu CPF");
-            return false;
-          }
-
-          if (!ValidationModule.validateCPF(cpf)) {
-            NotificationModule.error("CPF inválido");
-            cpfInput.focus();
-            return false;
-          }
-
-          return true;
-        };
-
-        return {
-          setupCPFFormatting,
-          setupInputAnimations,
-          validateForm,
-        };
-      })();
-
-      // ==================== MÓDULO PRINCIPAL ====================
-      const App = (() => {
-          "use strict";
-
-          const solicitarToken = async () => {
-              const cpfInput = document.getElementById("cpf");
-              const btnSolicitar = document.getElementById("btnSolicitar");
-
-              if (!UIModule.validateForm()) {
-                  return;
-              }
-
-              try {
-                  btnSolicitar.disabled = true;
-                  btnSolicitar.innerHTML = '<span class="spinner"></span> Aguarde...';
-
-                  const formData = new FormData();
-                  formData.append('cpf', cpfInput.value);
-
-                  const response = await fetch('api/reset-senha.php?acao=solicitar-token', {
-                      method: 'POST',
-                      body: formData
-                  });
-
-                  const data = await response.json();
-
-                  if (data.sucesso) {
-                      localStorage.setItem('reset_token', data.token);
-                      
-                      NotificationModule.success('✅ Código enviado! Abrindo WhatsApp...');
-                      
-                      // Clica automaticamente no botão do WhatsApp
-                      setTimeout(() => {
-                          window.open(data.link_whatsapp, '_blank');
-                      }, 500);
-
-                      // Redireciona após 3 segundos
-                      setTimeout(() => {
-                          window.location.href = 'validar-token.php';
-                      }, 3000);
-
-                  } else {
-                      NotificationModule.error('❌ ' + data.mensagem);
-                      btnSolicitar.disabled = false;
-                      btnSolicitar.innerHTML = '<span>Solicitar Código</span><i class="fas fa-arrow-right"></i>';
-                  }
-
-              } catch (error) {
-                  console.error('Erro:', error);
-                  NotificationModule.error('❌ Erro ao processar. Tente novamente!');
-                  btnSolicitar.disabled = false;
-                  btnSolicitar.innerHTML = '<span>Solicitar Código</span><i class="fas fa-arrow-right"></i>';
-              }
-          };
-
-          const init = () => {
-              try {
-                  UIModule.setupCPFFormatting();
-                  UIModule.setupInputAnimations();
-                  console.log("🚀 Página de Esqueci Senha inicializada!");
-              } catch (error) {
-                  console.error("❌ Erro:", error);
-                  NotificationModule.error("Erro ao carregar a página.");
-              }
-          };
-
-          return {
-              init,
-              solicitarToken,
-          };
-      })();
-
-      // ==================== INICIALIZAÇÃO ====================
-      document.addEventListener("DOMContentLoaded", () => {
-          App.init();
-      });
+    <script nonce="<?php echo $nonce; ?>">
+        if(typeof window.logger === 'undefined') { window.logger = { debug: console.log, info: console.info, warn: console.warn, error: console.error }; }
     </script>
-    <script>
-        // Pré-preencher CPF se vindo do login
-        document.addEventListener('DOMContentLoaded', function() {
-            const urlParams = new URLSearchParams(window.location.search);
-            const cpfParam = urlParams.get('cpf');
-            
-            if (cpfParam) {
-            const inputCPF = document.getElementById('cpf');
-            inputCPF.value = cpfParam;
-            
-            // Disparar evento de input para formatar o CPF
-            const event = new Event('input', { bubbles: true });
-            inputCPF.dispatchEvent(event);
-            
-            // Focar no botão de envio
-            setTimeout(() => {
-                document.getElementById('btnSolicitarToken').focus();
-            }, 100);
-            }
-        });
-    </script>
+    <script src="js/esqueci-senha.js" nonce="<?php echo $nonce; ?>"></script>
 </body>
 </html>

@@ -1,446 +1,326 @@
-/* ==================== ESTILOS ADICIONAIS DO REGISTRO ==================== */
+/**
+ * ESTILO REGISTRO - VERSÃO GOLD V52.0
+ * Ajuste Final: Olho Mágico Flutuante e Circular
+ */
 
-/* ==================== AJUSTE DO CONTAINER PARA REGISTRO ==================== */
-.principal {
-  margin-bottom: 150px;
+/* --- ESTRUTURA GERAL --- */
+.layout-registro {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    position: relative;
+    z-index: 2;
 }
 
-.login-card {
-  padding: 25px;
+.wrapper-registro {
+    width: 100%;
+    max-width: 950px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
-.login-card h2 {
-  font-size: 22px;
-  font-weight: 600;
-  color: #333;
-  margin-bottom: 6px;
+/* --- LOGO --- */
+.registro-logo-area {
+    text-align: center;
+    margin-bottom: 20px;
 }
 
-.subtitle {
-  color: #666;
-  font-size: 13px;
-  margin-bottom: 20px;
+.registro-logo-area img {
+    height: 70px;
+    width: 70px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    margin-bottom: 10px;
 }
 
-.formulario {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-/* ==================== ESTILIZAÇÃO DO LABEL ==================== */
-.form-label {
-  display: block;
-  color: #aaa;
-  font-size: 13px;
-  font-weight: 600;
-  margin-bottom: 10px;
-  text-align: left;
-  transition: color 0.3s ease;
-  letter-spacing: 0.3px;
-}
-
-/* ==================== CAMPOS DO FORMULÁRIO ==================== */
-.input-group {
-  position: relative;
-}
-
-.input-wrapper {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.icon-input {
-  position: absolute;
-  left: 15px;
-  color: #999;
-  font-size: 16px;
-  z-index: 2;
-  transition: all 0.3s ease;
-}
-
-.input-wrapper.focused .icon-input {
-  color: #ff5722;
-  transform: scale(1.1);
-}
-
-.form-input {
-  width: 100%;
-  padding: 14px 20px 14px 45px;
-  border: 2px solid #e1e1e1;
-  border-radius: 16px;
-  font-size: 16px;
-  background: #fff;
-  transition: all 0.3s ease;
-  color: #333;
-  outline: none;
-  font-family: "Poppins", sans-serif;
-}
-
-.form-input::placeholder {
-  color: #aaa;
-  transition: all 0.3s ease;
-}
-
-.form-input:focus {
-  border-color: #ff5722;
-  box-shadow: 0 0 0 4px rgba(255, 87, 34, 0.1);
-  transform: translateY(-2px);
-}
-
-.form-input:focus::placeholder {
-  opacity: 0.6;
-}
-
-/* Campos com Erro */
-.form-input.input-error {
-  border-color: #f44336 !important;
-  background-color: rgba(244, 67, 54, 0.05);
-}
-
-.form-input.input-error:focus {
-  box-shadow: 0 0 0 4px rgba(244, 67, 54, 0.1) !important;
-}
-
-/* Mensagens de Erro */
-.form-error {
-  display: block;
-  color: #f44336;
-  font-size: 12px;
-  font-weight: 500;
-  margin-top: 6px;
-  min-height: 18px;
-  animation: slideDown 0.3s ease;
-}
-
-@keyframes slideDown {
-  from {
-    opacity: 0;
-    transform: translateY(-5px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Toggle password */
-.toggle-password {
-  position: absolute;
-  right: 15px;
-  color: #999;
-  cursor: pointer;
-  font-size: 16px;
-  z-index: 2;
-  transition: all 0.3s ease;
-}
-
-.toggle-password:hover {
-  color: #ff5722;
-}
-
-/* ==================== ALERTAS DE NOTIFICAÇÃO ==================== */
-.alert {
-  border: none;
-  border-radius: 16px;
-  padding: 15px 20px;
-  margin-bottom: 20px;
-  font-size: 14px;
-  animation: slideDown 0.3s ease;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.alert-success {
-  background-color: rgba(76, 175, 80, 0.1);
-  color: #2e7d32;
-  border-left: 4px solid #4caf50;
-}
-
-.alert-danger {
-  background-color: rgba(244, 67, 54, 0.1);
-  color: #c62828;
-  border-left: 4px solid #f44336;
-}
-
-.alert-warning {
-  background-color: rgba(255, 152, 0, 0.1);
-  color: #e65100;
-  border-left: 4px solid #ff9800;
-}
-
-.alert-info {
-  background-color: rgba(33, 150, 243, 0.1);
-  color: #1565c0;
-  border-left: 4px solid #2196f3;
-}
-
-.btn-close {
-  background: none;
-  border: none;
-  font-size: 18px;
-  cursor: pointer;
-  color: #999;
-  padding: 0;
-  margin-left: auto;
-  transition: all 0.3s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.btn-close:hover {
-  color: #333;
-}
-
-/* ==================== DIVIDER ==================== */
-.divider {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  margin: 20px 0;
-}
-
-.divider::before,
-.divider::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: #e1e1e1;
-}
-
-.divider span {
-  color: #999;
-  font-size: 14px;
-  font-weight: 500;
-}
-
-/* ==================== BOTÕES ==================== */
-
-/* Botão Criar Conta */
-.btn-login {
-  background: linear-gradient(135deg, #ff5722, #ff8a50);
-  color: white;
-  border: none;
-  padding: 16px 24px;
-  border-radius: 16px;
-  font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  box-shadow: 0 8px 20px rgba(255, 87, 34, 0.3);
-  position: relative;
-  overflow: hidden;
-  width: 100%;
-}
-
-.btn-login::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.2),
-    transparent
-  );
-  transition: all 0.6s ease;
-}
-
-.btn-login:hover::before {
-  left: 100%;
-}
-
-.btn-login:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 25px rgba(255, 87, 34, 0.4);
-}
-
-.btn-login:active {
-  transform: translateY(-1px);
-}
-
-/* Botão Voltar ao Login */
-.btn-register {
-  background: transparent;
-  color: #ff5722;
-  border: 2px solid #ff5722;
-  padding: 14px 24px;
-  border-radius: 16px;
-  font-size: 16px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  width: 100%;
-}
-
-.btn-register:hover {
-  background: #ff5722;
-  color: white;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(255, 87, 34, 0.2);
-}
-
-/* Botão de Registro (Legacy - Se usar) */
-.btn-register-submit {
-  background: linear-gradient(135deg, #ff5722, #ff8a50);
-  color: white;
-  border: none;
-  padding: 16px 24px;
-  border-radius: 16px;
-  font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  box-shadow: 0 8px 20px rgba(255, 87, 34, 0.3);
-  position: relative;
-  overflow: hidden;
-  width: 100%;
-}
-
-.btn-register-submit::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.2),
-    transparent
-  );
-  transition: all 0.6s ease;
-}
-
-.btn-register-submit:hover:not(:disabled)::before {
-  left: 100%;
-}
-
-.btn-register-submit:hover:not(:disabled) {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 25px rgba(255, 87, 34, 0.4);
-}
-
-.btn-register-submit:active:not(:disabled) {
-  transform: translateY(-1px);
-}
-
-.btn-register-submit:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-/* Efeito de Loading (Spinner) */
-.fa-spinner {
-  display: inline-block;
-  animation: spin 1s linear infinite;
-}
-
-@keyframes spin {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-/* ==================== RESPONSIVIDADE ==================== */
-@media (max-width: 480px) {
-  .principal {
-    margin-bottom: 70px;
-  }
-
-  .login-card {
-    padding: 20px;
-  }
-
-  .login-card h2 {
+.registro-logo-area h1 {
+    font-family: 'Poppins', sans-serif;
     font-size: 20px;
-    margin-bottom: 5px;
-  }
-
-  .subtitle {
-    font-size: 12px;
-    margin-bottom: 18px;
-  }
-
-  .formulario {
-    gap: 14px;
-  }
-
-  .form-label {
-    font-size: 12px;
-    margin-bottom: 8px;
-  }
-
-  .form-input {
-    padding: 13px 18px 13px 40px;
-    font-size: 15px;
-  }
-
-  .form-error {
-    font-size: 11px;
-  }
-
-  .btn-login,
-  .btn-register,
-  .btn-register-submit {
-    padding: 14px 20px;
-    font-size: 15px;
-  }
-
-  .divider {
-    margin: 18px 0;
-    gap: 12px;
-  }
+    color: #fff;
+    font-weight: 600;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    margin: 0;
 }
 
-@media (max-width: 360px) {
-  .principal {
-    margin-bottom: 60px;
-  }
+/* --- CARD PRINCIPAL --- */
+.registro-card {
+    width: 100%;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 35px 45px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
 
-  .login-card {
-    padding: 18px;
-  }
+.registro-header {
+    text-align: center;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #f0f0f0;
+    padding-bottom: 15px;
+}
 
-  .login-card h2 {
-    font-size: 18px;
-  }
+.registro-header h2 {
+    font-size: 22px;
+    color: #333;
+    margin-bottom: 5px;
+    font-weight: 700;
+}
 
-  .formulario {
-    gap: 12px;
-  }
+.registro-header p {
+    color: #888;
+    font-size: 13px;
+    margin: 0;
+}
 
-  .form-input {
-    padding: 12px 16px 12px 38px;
+/* --- GRID SYSTEM (12 Colunas) --- */
+.registro-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 20px;
+    align-items: end;
+}
+
+/* PROPORÇÕES EXATAS */
+.col-12 { grid-column: span 12; } /* 100% */
+.col-9  { grid-column: span 9; }  /* 75% */
+.col-6  { grid-column: span 6; }  /* 50% */
+.col-4  { grid-column: span 4; }  /* 33.3% */
+.col-3  { grid-column: span 3; }  /* 25% */
+
+/* --- INPUTS & FORMULÁRIO --- */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    min-width: 0;
+    width: 100%;
+}
+
+.form-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.input-box { 
+    position: relative; 
+    width: 100%; 
+    display: block;
+}
+
+/* Estilo padrão para inputs normais */
+.form-control {
+    width: 100%;
+    height: 42px;
+    padding-left: 38px; /* Espaço para ícone esquerdo */
+    padding-right: 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
     font-size: 14px;
-  }
+    color: #333;
+    background: #fdfdfd;
+    transition: all 0.2s;
+    font-family: 'Poppins', sans-serif;
+    box-sizing: border-box;
+}
 
-  .btn-login,
-  .btn-register,
-  .btn-register-submit {
-    padding: 12px 18px;
+.form-control:focus {
+    border-color: #ff9f43;
+    background: #fff;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(255, 159, 67, 0.1);
+}
+
+/* Garante espaço extra para o olho não ficar em cima do texto */
+.password-field {
+    padding-right: 50px !important;
+}
+
+/* Ícone Esquerdo (User, Map, etc) */
+.input-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #aaa;
+    font-size: 15px;
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* --- OLHO MÁGICO (AJUSTE FINO: FLUTUANTE) --- */
+.toggle-pass {
+    position: absolute;
+    right: 8px; /* Afastado da borda direita (não toca nela) */
+    top: 50%;   /* Centralizado verticalmente */
+    transform: translateY(-50%); /* Ajuste fino do centro */
+    
+    width: 32px; /* Tamanho discreto */
+    height: 32px;
+    
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    
+    cursor: pointer;
+    color: #ff9f43;
+    z-index: 10;
+    background-color: transparent; /* Fundo transparente */
+    border-radius: 50%; /* Redondinho */
+    
+    line-height: 1 !important; 
+    font-size: 16px; 
+    margin: 0;
+    padding: 0;
+    transition: all 0.2s;
+}
+
+.toggle-pass:hover {
+    background-color: #fff0e6; /* Círculo de hover */
+    color: #d35400;
+}
+
+/* --- TOM SELECT (CORREÇÃO DE CONFLITO) --- */
+.ts-wrapper.form-control {
+    border: none !important;
+    padding: 0 !important;
+    height: auto !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.ts-control {
+    width: 100% !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    border-radius: 6px !important;
+    border: 1px solid #ddd !important;
+    padding: 0 15px 0 38px !important;
+    display: flex !important;
+    align-items: center !important;
+    font-family: 'Poppins', sans-serif;
     font-size: 14px;
-  }
+    background-color: #fdfdfd;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+}
+
+.ts-wrapper.focus .ts-control {
+    border-color: #ff9f43 !important;
+    box-shadow: 0 0 0 3px rgba(255, 159, 67, 0.15) !important;
+    background-color: #fff;
+}
+
+.ts-dropdown {
+    border-radius: 6px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border-color: #ff9f43;
+    z-index: 100;
+    margin-top: 5px;
+}
+
+.input-box:has(.ts-wrapper) .input-icon {
+    z-index: 20; 
+}
+
+/* --- BOX DE TAXA --- */
+.taxa-box {
+    width: 100%;
+    height: 42px;
+    background: #f8f9fa;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #27ae60;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+/* --- BOTÕES --- */
+.actions-row {
+    grid-column: span 12;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 10px;
+    padding-top: 20px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.btn-submit {
+    background: linear-gradient(135deg, #ff9f43 0%, #ee5253 100%);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 0 40px;
+    height: 45px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.2s;
+}
+
+.btn-submit:hover { 
+    transform: translateY(-2px); 
+    box-shadow: 0 4px 10px rgba(238, 82, 83, 0.3); 
+}
+
+.btn-back {
+    background: transparent;
+    color: #777;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 0 25px;
+    height: 45px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+}
+
+.btn-back:hover { 
+    background: #f5f5f5; 
+    border-color: #ccc; 
+}
+
+/* --- RESPONSIVIDADE --- */
+@media (max-width: 768px) {
+    .layout-registro { padding: 20px 10px; }
+    .registro-card { padding: 25px; }
+    
+    .registro-grid { 
+        grid-template-columns: 1fr; 
+        gap: 15px; 
+    }
+    
+    .col-12, .col-9, .col-6, .col-4, .col-3 { 
+        grid-column: span 1; 
+    }
+    
+    .actions-row { 
+        flex-direction: column-reverse; 
+        gap: 10px; 
+    }
+    
+    .btn-submit, .btn-back { 
+        width: 100%; 
+        justify-content: center; 
+    }
 }

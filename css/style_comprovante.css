@@ -1,0 +1,246 @@
+/* 
+   BARATÃO ASSADOS - ESTILO CUPOM FISCAL (VINTAGE)
+   Identidade: Papel Amarelo, Fonte Monoespaçada, Bordas Tracejadas
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap');
+
+:root {
+    --bg-paper: #fff6e5; /* Amarelo papel */
+    --color-ink: #1a1a1a; /* Preto quase absoluto (tinta) */
+    --color-accent: #d35400; /* Laranja escuro/Queimado */
+    --font-receipt: 'Courier Prime', 'Courier New', monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: var(--font-receipt);
+    background-color: #e0e0e0; /* Fundo da página cinza para destacar o cupom */
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    color: var(--color-ink);
+}
+
+.page-container {
+    width: 100%;
+    max-width: 380px;
+}
+
+.cupom {
+    background-color: var(--bg-paper);
+    padding: 20px;
+    border: 1px solid #d4c5a9;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    position: relative;
+    /* Removemos a borda laranja do topo para ficar igual ao original */
+}
+
+/* --- HEADER --- */
+.header { 
+    text-align: center; 
+    margin-bottom: 15px; 
+    border-bottom: 2px dashed var(--color-ink); /* Tracejado preto forte */
+    padding-bottom: 15px; 
+}
+
+.header h1 { 
+    margin: 0; 
+    color: var(--color-ink); 
+    font-size: 22px; 
+    text-transform: uppercase; 
+    font-weight: 700; 
+    letter-spacing: -0.5px;
+}
+
+.subtitle { 
+    margin: 5px 0; 
+    color: var(--color-ink); 
+    font-size: 14px; 
+    font-weight: 700;
+}
+
+.order-id { 
+    font-size: 16px; 
+    font-weight: 400; 
+    color: var(--color-ink); 
+    margin: 5px 0; 
+}
+
+.date { 
+    color: var(--color-ink); 
+    font-size: 12px; 
+    display: block;
+    margin-top: 5px;
+}
+
+/* --- SEÇÕES --- */
+.section { 
+    margin-bottom: 15px; 
+    border-bottom: 1px dashed #bbb; /* Tracejado mais leve entre seções */
+    padding-bottom: 10px; 
+}
+
+.section:last-of-type { border-bottom: none; }
+
+.row { 
+    margin-bottom: 6px; 
+    font-size: 14px; 
+    line-height: 1.4;
+}
+
+/* Labels agora ficam em cima do valor, estilo nota antiga */
+.label { 
+    display: block;
+    color: var(--color-ink); 
+    font-weight: 700; 
+    font-size: 12px; 
+    text-transform: uppercase; 
+    margin-bottom: 2px;
+}
+
+.value { 
+    display: block;
+    color: var(--color-ink); 
+    font-size: 15px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0;
+    background: none;
+    color: var(--color-ink);
+    font-weight: 700;
+    font-size: 15px;
+}
+
+/* --- ENDEREÇO --- */
+.address-box {
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+/* --- TABELA DE ITENS --- */
+.table-items { 
+    width: 100%; 
+    border-collapse: collapse; 
+    margin-top: 10px; 
+    font-size: 13px; 
+}
+
+.table-items th { 
+    text-align: left; 
+    border-bottom: 1px solid var(--color-ink); 
+    padding-bottom: 5px; 
+    font-weight: 700; 
+    text-transform: uppercase; 
+}
+
+.table-items td { 
+    padding: 8px 0; 
+    vertical-align: top; 
+    border-bottom: 1px dashed #ccc;
+}
+
+.table-items tr:last-child td { border-bottom: none; }
+
+.qty { font-weight: 700; width: 15%; }
+.item-name { padding-right: 5px; }
+.variation { font-size: 11px; font-style: italic; margin-top: 2px; }
+.price { text-align: right; white-space: nowrap; font-weight: 700; }
+
+/* --- TOTAIS E PAGAMENTO --- */
+.total-section { 
+    border-top: 2px dashed var(--color-ink); /* Tracejado preto forte */
+    padding-top: 15px; 
+    margin-top: 10px; 
+    border-bottom: none; 
+}
+
+.total-row { 
+    font-size: 18px; 
+    font-weight: 700; 
+    color: var(--color-accent); /* Vermelho/Laranja escuro */
+    margin-bottom: 15px; 
+    display: flex;
+    justify-content: space-between;
+}
+
+.payment-info { 
+    background: none; 
+    padding: 0; 
+    margin-top: 15px;
+}
+
+.obs-box { 
+    margin-top: 10px; 
+    font-size: 12px; 
+    font-style: italic;
+    border-top: 1px dashed #ccc;
+    padding-top: 5px;
+}
+
+/* --- STATUS (Caixa Preta) --- */
+.status-box {
+    text-align: center; 
+    font-weight: 700; 
+    padding: 10px; 
+    margin-top: 20px; 
+    font-size: 14px; 
+    text-transform: uppercase;
+    background: var(--color-ink); /* Fundo Preto */
+    color: #fff; /* Texto Branco */
+    border-radius: 0; /* Quadrado */
+}
+
+/* --- FOOTER --- */
+.footer { 
+    text-align: center; 
+    margin-top: 25px; 
+    font-size: 11px; 
+    color: #555; 
+    border-top: 1px solid #ccc;
+    padding-top: 10px;
+}
+
+/* --- BOTÕES DE AÇÃO --- */
+.actions-bar {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+.actions-bar button {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid var(--color-ink);
+    background: #fff;
+    font-family: var(--font-receipt);
+    font-weight: 700;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-size: 12px;
+    transition: all 0.2s;
+}
+
+.btn-print:hover, .btn-close:hover {
+    background: var(--color-ink);
+    color: #fff;
+}
+
+/* --- AJUSTES DE IMPRESSÃO --- */
+@media print {
+    body { background: white; padding: 0; margin: 0; }
+    .page-container { max-width: 100%; width: 100%; }
+    .cupom { 
+        box-shadow: none; 
+        border: none; 
+        padding: 0; 
+        background: white; /* Economiza tinta */
+    }
+    .no-print { display: none !important; }
+    .status-box { border: 2px solid #000; background: none !important; color: #000 !important; }
+}

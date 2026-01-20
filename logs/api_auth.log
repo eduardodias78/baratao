@@ -96,3 +96,53 @@
 [2026-01-16 12:56:12] [INFO] [API_AUTH] Sucesso na API: Login realizado com sucesso. | {"status_code":200,"user_id":1,"user_type":"Admin","ip":"127.0.0.1"}
 [2026-01-16 12:59:41] [INFO] [API_AUTH] Sucesso na API: Login realizado com sucesso. | {"status_code":200,"user_id":1,"user_type":"Admin","ip":"127.0.0.1"}
 [2026-01-16 13:45:02] [INFO] [API_AUTH] Sucesso na API: Login realizado com sucesso. | {"status_code":200,"user_id":1,"user_type":"Admin","ip":"192.168.1.118"}
+[2026-01-17 18:41:13] [INFO] [API_AUTH] Sucesso na API: Login realizado com sucesso. | {"status_code":200,"user_id":1,"user_type":"Admin","ip":"::1"}
+[2026-01-17 18:49:17] [INFO] [API_AUTH] Sucesso na API: Login realizado com sucesso. | {"status_code":200,"user_id":3,"user_type":"Cliente","ip":"::1"}
+[2026-01-17 20:34:33] [INFO] [API_AUTH] Sucesso na API: Login realizado com sucesso. | {"status_code":200,"user_id":2,"user_type":"Funcionario","ip":"::1"}
+[2026-01-17 20:34:51] [INFO] [API_AUTH] Sucesso na API: Login realizado com sucesso. | {"status_code":200,"user_id":1,"user_type":"Admin","ip":"192.168.1.118"}
+[2026-01-18 01:17:09] [INFO] [API_AUTH] Sucesso na API: Login realizado com sucesso. | {"status_code":200,"user_id":1,"user_type":"Admin","ip":"::1"}
+[2026-01-18 02:28:23] [INFO] [API_AUTH] Sucesso na API: Login realizado com sucesso. | {"status_code":200,"user_id":3,"user_type":"Cliente","ip":"192.168.1.118"}
+[2026-01-18 02:52:37] [INFO] [API_AUTH] Sucesso na API: Login realizado com sucesso. | {"status_code":200,"user_id":1,"user_type":"Admin","ip":"192.168.1.118"}
+[2026-01-18 03:39:38] [INFO] [API_AUTH] Sucesso na API: Login realizado com sucesso. | {"status_code":200,"user_id":1,"user_type":"Admin","ip":"192.168.1.118"}
+[2026-01-18 22:19:32] [INFO] [API_AUTH] Sucesso na API: Login realizado com sucesso. | {"status_code":200,"user_id":1,"user_type":"Admin","ip":"::1"}
+[2026-01-18 22:29:35] [INFO] [API_AUTH] Sucesso na API: Login realizado com sucesso. | {"status_code":200,"user_id":1,"user_type":"Admin","ip":"::1"}
+[2026-01-18 22:35:16] [INFO] [API_AUTH] Sucesso na API: Login realizado com sucesso. | {"status_code":200,"user_id":1,"user_type":"Admin","ip":"::1"}
+[2026-01-18 22:43:29] [INFO] [API_AUTH] Sucesso na API: Login realizado com sucesso. | {"status_code":200,"user_id":1,"user_type":"Admin","ip":"::1"}
+[2026-01-18 23:04:34] [INFO] [API_AUTH] Sucesso na API: Login realizado com sucesso. | {"status_code":200,"user_id":1,"user_type":"Admin","ip":"::1"}
+[2026-01-18 23:54:14] [INFO] [API_AUTH] Sucesso na API: Login realizado com sucesso. | {"status_code":200,"user_id":1,"user_type":"Admin","ip":"::1"}
+[2026-01-19 00:06:17] [INFO] [API_AUTH] Sucesso na API: Login realizado com sucesso. | {"status_code":200,"user_id":3,"user_type":"Cliente","ip":"::1"}
+[2026-01-19 00:15:50] [INFO] [API_AUTH] Sucesso na API: Login realizado com sucesso. | {"status_code":200,"user_id":1,"user_type":"Admin","ip":"::1"}
+[2026-01-19 03:21:15] [INFO] [API_AUTH] Sucesso na API: Login realizado com sucesso. | {"status_code":200,"user_id":3,"user_type":"Cliente","ip":"::1"}
+[2026-01-19 03:26:57] [INFO] [API_AUTH] Sucesso na API: Login realizado com sucesso. | {"status_code":200,"user_id":3,"user_type":"Cliente","ip":"::1"}
+[2026-01-19 03:41:36] [INFO] [API_AUTH] Sucesso na API: Login realizado com sucesso. | {"status_code":200,"user_id":3,"user_type":"Cliente","ip":"192.168.1.118"}
+[2026-01-19 16:39:20] [INFO] [AUTH] Login realizado: Miriam Dias (Cliente)
+[2026-01-19 16:40:14] [WARNING] [AUTH] Falha login CPF: 97701696172 - CPF ou senha inválidos.
+[2026-01-19 17:09:29] [INFO] [AUTH] Novo registro: Cliente de teste
+[2026-01-19 17:10:48] [INFO] [AUTH] Login realizado: Cliente de teste (Cliente)
+[2026-01-19 22:44:39] [INFO] [AUTH] Login realizado: Cliente de teste (Cliente)
+[2026-01-19 23:00:09] [INFO] [AUTH] Novo registro: Cliente Para Testar Tudo
+[2026-01-19 23:00:21] [INFO] [AUTH] Login realizado: Cliente Para Testar Tudo (Cliente)
+[2026-01-20 03:15:43] [INFO] [AUTH] Login realizado: Miriam Dias (Cliente)
+[2026-01-20 03:24:56] [INFO] [AUTH] Login realizado: Eduardo Dias Pereira (Admin)
+[2026-01-20 03:36:01] [INFO] [AUTH] Login realizado: Miriam Dias (Cliente)
+[2026-01-20 03:44:21] [INFO] [AUTH] Login realizado: Miriam Dias (Cliente)
+[2026-01-20 03:51:32] [INFO] [AUTH] Login realizado: Eduardo Dias Pereira (Admin)
+[2026-01-20 03:54:52] [INFO] [AUTH] Login realizado: Miriam Dias (Cliente)
+[2026-01-20 04:00:53] [INFO] [AUTH] Login realizado: Miriam Dias (Cliente)
+[2026-01-20 04:02:14] [INFO] [AUTH] Login realizado: Miriam Dias (Cliente)
+[2026-01-20 04:03:20] [INFO] [AUTH] Login realizado: Eduardo Dias Pereira (Admin)
+[2026-01-20 04:03:48] [INFO] [AUTH] Login realizado: Miriam Dias (Cliente)
+[2026-01-20 04:05:21] [INFO] [AUTH] Login realizado: Eduardo Dias Pereira (Admin)
+[2026-01-20 04:06:44] [INFO] [AUTH] Login realizado: Miriam Dias (Cliente)
+[2026-01-20 04:11:41] [INFO] [AUTH] Login realizado: Miriam Dias (Cliente)
+[2026-01-20 04:12:10] [INFO] [AUTH] Login realizado: Miriam Dias (Cliente)
+[2026-01-20 04:12:29] [INFO] [AUTH] Login realizado: Miriam Dias (Cliente)
+[2026-01-20 04:13:01] [INFO] [AUTH] Login realizado: Miriam Dias (Cliente)
+[2026-01-20 04:19:11] [INFO] [AUTH] Login realizado: Miriam Dias (Cliente)
+[2026-01-20 04:19:35] [INFO] [AUTH] Login realizado: Miriam Dias (Cliente)
+[2026-01-20 04:22:27] [INFO] [AUTH] Login realizado: Miriam Dias (Cliente)
+[2026-01-20 04:40:17] [INFO] [AUTH] Login realizado: Miriam Dias (Cliente)
+[2026-01-20 04:41:14] [INFO] [AUTH] Login realizado: Eduardo Dias Pereira (Admin)
+[2026-01-20 04:44:14] [INFO] [AUTH] Login realizado: Miriam Dias (Cliente)
+[2026-01-20 04:50:11] [INFO] [AUTH] Login realizado: Miriam Dias (Cliente)
+[2026-01-20 04:56:36] [INFO] [AUTH] Login realizado: Miriam Dias (Cliente)

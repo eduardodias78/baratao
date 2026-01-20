@@ -1,11 +1,12 @@
 <?php
 /**
  * API - GESTÃO DE SERVIÇOS E CONFIGURAÇÕES
- * Versão: 1.1 (Refinado)
+ * Versão: 20.3 (Original Refinado + Horários + CSRF)
  */
 define('BASE_DIR', dirname(__DIR__));
 require_once BASE_DIR . '/config/database.php';
 require_once BASE_DIR . '/includes/auth.php';
+require_once BASE_DIR . '/includes/security.php'; // Adicionado para CSRF
 
 header('Content-Type: application/json');
 ini_set('display_errors', 0);
@@ -28,7 +29,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             $busca = $_POST['busca'] ?? '';
             $termo = "%$busca%";
             
-            $sql = "SELECT * FROM servicos WHERE nome LIKE ? ORDER BY nome";
+            // ALTERAÇÃO: JOIN com servicos_horario para trazer hora_inicio e hora_termino
+            $sql = "SELECT s.*, sh.hora_inicio, sh.hora_termino 
+                    FROM servicos s
+                    LEFT JOIN servicos_horario sh ON s.id = sh.id_servico
+                    WHERE s.nome LIKE ? 
+                    ORDER BY s.nome";
+            
             $stmt = $pdo->prepare($sql);
             $stmt->execute([$termo]);
             
@@ -37,9 +44,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
 
         // 2. SALVAR SERVIÇO (Cria ou Edita)
         elseif ($action === 'salvar') {
+            // Validação CSRF (Segurança 20.0)
+            if (!verificarTokenCSRF($_POST['csrf_token'] ?? '')) {
+                throw new Exception("Token de segurança inválido. Atualize a página.");
+            }
+
             $id = $_POST['id'] ?? '';
             $nome = $_POST['nome'];
             $diasMarcados = $_POST['dias'] ?? [];
+            
+            // Novos campos de horário
+            $horaInicio = $_POST['hora_inicio'] ?? '00:00';
+            $horaTermino = $_POST['hora_termino'] ?? '23:59';
             
             $colunasDias = ['segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado', 'domingo', 'feriado'];
             $valores = [$nome];
@@ -51,26 +67,49 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                 $valores[] = $ativo;
             }
 
-            if ($id) {
-                $valores[] = $id;
-                $sql = "UPDATE servicos SET nome = ?, " . implode(', ', $sqlSet) . " WHERE id = ?";
-                $stmt = $pdo->prepare($sql);
-                $stmt->execute($valores);
-                $msg = 'Serviço atualizado!';
-            } else {
-                $placeholders = implode(', ', array_fill(0, count($colunasDias), '?'));
-                $colunasStr = implode('`, `', $colunasDias);
-                $sql = "INSERT INTO servicos (nome, `$colunasStr`) VALUES (?, $placeholders)";
-                $stmt = $pdo->prepare($sql);
-                $stmt->execute($valores);
-                $msg = 'Serviço criado!';
-            }
+            $pdo->beginTransaction(); // Inicia transação para garantir integridade
 
-            $response = ['sucesso' => true, 'mensagem' => $msg];
+            try {
+                if ($id) {
+                    // UPDATE SERVICO
+                    $valores[] = $id;
+                    $sql = "UPDATE servicos SET nome = ?, " . implode(', ', $sqlSet) . " WHERE id = ?";
+                    $stmt = $pdo->prepare($sql);
+                    $stmt->execute($valores);
+                    $servicoId = $id;
+                    $msg = 'Serviço atualizado!';
+                } else {
+                    // INSERT SERVICO
+                    $placeholders = implode(', ', array_fill(0, count($colunasDias), '?'));
+                    $colunasStr = implode('`, `', $colunasDias);
+                    $sql = "INSERT INTO servicos (nome, `$colunasStr`) VALUES (?, $placeholders)";
+                    $stmt = $pdo->prepare($sql);
+                    $stmt->execute($valores);
+                    $servicoId = $pdo->lastInsertId();
+                    $msg = 'Serviço criado!';
+                }
+
+                // SALVAR HORÁRIO (Lógica Upsert Simples: Apaga anterior e insere novo)
+                // Isso evita conflitos e garante que sempre tenha 1 registro por serviço
+                $pdo->prepare("DELETE FROM servicos_horario WHERE id_servico = ?")->execute([$servicoId]);
+                
+                $stmtHorario = $pdo->prepare("INSERT INTO servicos_horario (id_servico, hora_inicio, hora_termino) VALUES (?, ?, ?)");
+                $stmtHorario->execute([$servicoId, $horaInicio, $horaTermino]);
+
+                $pdo->commit();
+                $response = ['sucesso' => true, 'mensagem' => $msg];
+
+            } catch (Exception $e) {
+                $pdo->rollBack();
+                throw $e;
+            }
         }
 
         // 3. EXCLUIR SERVIÇO
         elseif ($action === 'excluir') {
+            // Validação CSRF
+            if (!verificarTokenCSRF($_POST['csrf_token'] ?? '')) throw new Exception("Token inválido.");
+
             $id = $_POST['id'];
             
             $check = $pdo->prepare("SELECT COUNT(*) FROM produtos_servico WHERE id_servico = ?");
@@ -79,12 +118,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                 throw new Exception("Não é possível excluir este serviço pois existem produtos vinculados a ele.");
             }
 
-            $stmt = $pdo->prepare("DELETE FROM servicos WHERE id = ?");
-            $stmt->execute([$id]);
-            $response = ['sucesso' => true, 'mensagem' => 'Serviço excluído!'];
+            $pdo->beginTransaction();
+            try {
+                // Remove horário primeiro (FK)
+                $pdo->prepare("DELETE FROM servicos_horario WHERE id_servico = ?")->execute([$id]);
+                // Remove serviço
+                $stmt = $pdo->prepare("DELETE FROM servicos WHERE id = ?");
+                $stmt->execute([$id]);
+                
+                $pdo->commit();
+                $response = ['sucesso' => true, 'mensagem' => 'Serviço excluído!'];
+            } catch (Exception $e) {
+                $pdo->rollBack();
+                throw $e;
+            }
         }
 
-        // 4. OBTER DADOS DO RECESSO
+        // 4. OBTER DADOS DO RECESSO (Mantido Original)
         elseif ($action === 'obter_recesso') {
             $stmt = $pdo->query("SELECT * FROM configuracoes WHERE chave IN ('recesso_ativo', 'recesso_inicio', 'recesso_fim', 'recesso_mensagem')");
             $dados = [];
@@ -94,8 +144,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             $response = ['sucesso' => true, 'dados' => $dados];
         }
 
-        // 5. SALVAR RECESSO
+        // 5. SALVAR RECESSO (Mantido Original + CSRF)
         elseif ($action === 'salvar_recesso') {
+            if (!verificarTokenCSRF($_POST['csrf_token'] ?? '')) throw new Exception("Token inválido.");
+
             $ativo = $_POST['recesso_ativo'];
             $inicio = $_POST['recesso_inicio'];
             $fim = $_POST['recesso_fim'];
@@ -124,3 +176,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
     echo json_encode($response);
     exit;
 }
+?>

@@ -1,7 +1,7 @@
 /*
    SISTEMA DE GESTÃO - DASHBOARD
    Arquivo: style_dashboard.css
-   Versão: 15.0 - Padronização Visual (Header 80px + Botões)
+   Versão: 20.2 - Fix Visual Desktop Equipe (Texto em linhas separadas)
 */
 
 /* ==================== 1. RESET E VARIÁVEIS ==================== */
@@ -21,6 +21,8 @@
   --color-info: #2196f3;
   --color-warning: #ffc107;
   --color-error: #f44336;
+  --color-success: #2ecc71; /* Verde Online */
+  --color-offline: #95a5a6; /* Cinza Offline */
 
   /* Espaçamento */
   --spacing-sm: 10px;
@@ -192,23 +194,110 @@ body {
   transform: translateX(5px);
 }
 
-/* Team List */
-.team-list { display: flex; flex-direction: column; gap: 10px; }
+/* ==================== TEAM LIST (CORREÇÃO VISUAL) ==================== */
+
+.team-list { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 0; /* Remove gap pois usamos border-bottom */
+}
+
 .team-member-card {
-  display: flex; align-items: center; gap: 15px;
-  padding: 10px; border-bottom: 1px dashed #eee;
+  display: flex; 
+  align-items: center; 
+  gap: 15px;
+  padding: 15px; /* Mais espaço interno */
+  border-bottom: 1px solid #f0f0f0;
+  transition: background-color 0.2s;
 }
+
+.team-member-card:last-child {
+    border-bottom: none;
+}
+
+.team-member-card:hover {
+    background-color: #fafafa;
+}
+
+/* Container da Foto e Status */
 .member-avatar {
-  width: 40px; height: 40px; background: #eee; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-weight: bold; color: #666; position: relative;
+  width: 42px; 
+  height: 42px; 
+  position: relative; /* Importante para o pontinho absoluto */
+  flex-shrink: 0; /* Impede que o avatar amasse se o nome for longo */
 }
+
+.avatar-placeholder {
+  width: 100%; 
+  height: 100%; 
+  border-radius: 50%;
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+  font-weight: 700; 
+  font-size: 16px;
+  /* As cores virão das classes de status abaixo */
+}
+
+/* O Pontinho (Status Dot) */
 .member-status-dot {
-  width: 10px; height: 10px; background: var(--color-secondary);
-  border-radius: 50%; position: absolute; bottom: 0; right: 0;
-  border: 2px solid white;
+  width: 12px; 
+  height: 12px; 
+  border-radius: 50%; 
+  position: absolute; 
+  bottom: -2px; /* Levemente para fora */
+  right: -2px;  /* Levemente para fora */
+  border: 2px solid white; /* Borda branca grossa para destacar do avatar */
+  z-index: 2;
 }
-.status-offline .member-status-dot { background: #ccc; }
+
+/* Container do Texto (Nome e Cargo) */
+.member-info {
+    display: flex;
+    flex-direction: column; /* FORÇA UM EMBAIXO DO OUTRO */
+    justify-content: center;
+    line-height: 1.3; /* Melhora o espaçamento entre linhas */
+}
+
+.member-info .name {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--color-text-primary);
+    display: block; /* Garante que ocupe a linha toda */
+}
+
+.member-info .role {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    display: block; /* Garante que ocupe a linha toda */
+    margin-top: 2px;
+}
+
+/* --- STATUS DA EQUIPE (CORES) --- */
+
+/* ONLINE: Verde */
+.team-member-card.status-online .member-status-dot {
+    background-color: var(--color-success);
+    box-shadow: 0 2px 4px rgba(46, 204, 113, 0.4); /* Brilho suave */
+}
+.team-member-card.status-online .avatar-placeholder {
+    border: 2px solid var(--color-success);
+    color: var(--color-success);
+    background: rgba(46, 204, 113, 0.1); /* Fundo bem clarinho para destacar o texto */
+}
+
+/* OFFLINE: Cinza */
+.team-member-card.status-offline .member-status-dot {
+    background-color: var(--color-offline);
+}
+.team-member-card.status-offline .avatar-placeholder {
+    border: 2px solid #e0e0e0;
+    color: #999;
+    background: #f5f5f5;
+}
+.team-member-card.status-offline .member-info .name {
+    color: #888; /* Nome um pouco mais apagado se offline */
+}
 
 /* Alerts */
 .alert-list { display: flex; flex-direction: column; gap: 10px; }

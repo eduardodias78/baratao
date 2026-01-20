@@ -1,25 +1,41 @@
 <?php
 /**
  * SISTEMA DE GESTÃO - USUÁRIOS E EQUIPE
- * Versão: 2.4 (Busca Inteligente: Ignora pontos, traços e acentos)
+ * Versão: 20.0 - Security First & UX Premium
  */
-define('BASE_DIR', __DIR__);
-require_once BASE_DIR . '/config/database.php';
-require_once BASE_DIR . '/includes/auth.php';
 
+define('BASE_DIR', __DIR__);
+
+// 1. Configurações e Segurança
+require_once BASE_DIR . '/config/database.php';
+require_once BASE_DIR . '/includes/security.php';
+require_once BASE_DIR . '/includes/auth.php';
+require_once BASE_DIR . '/includes/config_empresa.php'; // Identidade Visual
+
+// 2. Validação de Acesso
 if (!estaAutenticado()) { header('Location: login.php'); exit; }
 $usuario = obterUsuarioAutenticado($pdo);
 
+// Apenas Admin e Funcionário podem ver (mas só Admin pode criar Admins - validado na API)
 if (!in_array($usuario['tipo'], ['Funcionario', 'Admin'])) { header('Location: index.php'); exit; }
 
 $tiposFiltro = ['Admin', 'Funcionario', 'Cliente'];
+$csrfToken = gerarTokenCSRF();
+$nonce = bin2hex(random_bytes(16));
+
+// 3. Dados da Empresa
+$nomeEmpresa = !empty($empresaConfig['nome']) ? $empresaConfig['nome'] : 'Sistema de Gestão';
+$logoEmpresa = !empty($empresaConfig['logo']) ? $empresaConfig['logo'] : '';
+
+// 4. CSP Header
+header("Content-Security-Policy: default-src 'self'; script-src 'self' 'nonce-{$nonce}' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; connect-src 'self';");
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gestão de Usuários</title>
+    <title>Gestão de Usuários - <?php echo htmlspecialchars($nomeEmpresa); ?></title>
     
     <link rel="stylesheet" href="./css/style_dashboard.css">
     <link rel="stylesheet" href="./css/style_gestao.css">
@@ -27,25 +43,36 @@ $tiposFiltro = ['Admin', 'Funcionario', 'Cliente'];
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body class="page-centered"> 
     
+    <!-- Dados Globais para JS -->
+    <div id="app-data" data-csrf-token="<?php echo $csrfToken; ?>"></div>
+
     <div class="principal">
         <header class="header-section">
             <div class="logo-container">
+                <?php if (!empty($logoEmpresa)): ?>
+                    <img src="<?php echo htmlspecialchars($logoEmpresa); ?>" alt="Logo" class="logo-icon-page" style="height: 50px; width: 50px; border-radius: 50%; object-fit: cover;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <i class="fas fa-users-cog logo-icon-page" style="display:none;"></i>
+                <?php else: ?>
+                    <div class="logo-text"><h1><i class="fas fa-users-cog logo-icon-page"></i></h1></div>
+                <?php endif; ?>
+
                 <div class="logo-text">
-                    <h1><i class="fas fa-users-cog logo-icon-page"></i> Usuários e Equipe</h1>
+                    <h1>Usuários e Equipe</h1>
                     <p class="logo-subtitle">Controle de Acesso e Permissões</p>
                 </div>
             </div>
-            <a href="javascript:void(0)" onclick="window.close()" class="btn-logout" title="Fechar Janela">
+            <button id="btn-fechar-janela" class="btn-logout" title="Fechar Janela">
                   <i class="fas fa-times"></i> Fechar
-            </a>
+            </button>
         </header>
 
         <div class="category-nav-container">
             <div class="filters-buttons" id="lista-tipos-filtro">
-                <button class="filter-btn active" data-filter="all" onclick="filtrarPorTipo('all', this)">
+                <button class="filter-btn active" data-filter="all">
                     <i class="fas fa-users"></i> Todos
                 </button>
                 <?php foreach ($tiposFiltro as $tipo): 
@@ -54,7 +81,7 @@ $tiposFiltro = ['Admin', 'Funcionario', 'Cliente'];
                     elseif ($tipo === 'Funcionario') $icon = 'fa-user-tie';
                     elseif ($tipo === 'Cliente') $icon = 'fa-user';
                 ?>
-                    <button class="filter-btn" data-filter="<?php echo $tipo; ?>" onclick="filtrarPorTipo('<?php echo $tipo; ?>', this)">
+                    <button class="filter-btn" data-filter="<?php echo $tipo; ?>">
                         <i class="fas <?php echo $icon; ?>"></i> <?php echo $tipo; ?>
                     </button>
                 <?php endforeach; ?>
@@ -64,11 +91,11 @@ $tiposFiltro = ['Admin', 'Funcionario', 'Cliente'];
         <div class="crud-header">
             <div class="search-box">
                 <i class="fas fa-search"></i>
-                <input type="text" id="input-busca" placeholder="Buscar por nome, email ou CPF..." onkeyup="filtrarTabelaGlobal()">
-                <i class="fas fa-times btn-clear-search" id="btn-limpar-busca" title="Limpar busca" onclick="limparBusca()"></i>
+                <input type="text" id="input-busca" placeholder="Buscar por nome, email ou CPF...">
+                <i class="fas fa-times btn-clear-search" id="btn-limpar-busca" title="Limpar busca"></i>
             </div>
             <div class="header-actions">
-                <button class="btn-primary" onclick="GestaoUsuarios.openModal()">
+                <button class="btn-primary" id="btn-novo-usuario">
                     <i class="fas fa-plus"></i> Novo Usuário
                 </button>
             </div>
@@ -98,7 +125,7 @@ $tiposFiltro = ['Admin', 'Funcionario', 'Cliente'];
         <div class="modal-content" style="max-width: 700px;">
             <div class="modal-header">
                 <h3 id="modal-title">Novo Usuário</h3>
-                <button class="modal-close" onclick="GestaoUsuarios.closeModal()">&times;</button>
+                <button class="modal-close" id="btn-close-modal">&times;</button>
             </div>
             <form id="form-usuario">
                 <div class="modal-body">
@@ -106,7 +133,7 @@ $tiposFiltro = ['Admin', 'Funcionario', 'Cliente'];
                     <input type="hidden" name="id" id="user-id">
                     
                     <!-- DADOS PESSOAIS -->
-                    <h4 style="margin:0 0 15px 0; font-size:14px; color:#666; border-bottom:1px solid #eee; padding-bottom:5px;">Dados Pessoais</h4>
+                    <h4 class="section-title">Dados Pessoais</h4>
                     
                     <div class="form-group">
                         <label>Nome Completo</label>
@@ -136,7 +163,7 @@ $tiposFiltro = ['Admin', 'Funcionario', 'Cliente'];
                     </div>
 
                     <!-- ENDEREÇO -->
-                    <h4 style="margin:15px 0 15px 0; font-size:14px; color:#666; border-bottom:1px solid #eee; padding-bottom:5px;">Endereço</h4>
+                    <h4 class="section-title">Endereço</h4>
                     
                     <div class="form-group">
                         <label>Endereço Completo</label>
@@ -148,7 +175,7 @@ $tiposFiltro = ['Admin', 'Funcionario', 'Cliente'];
                     </div>
 
                     <!-- PERMISSÕES -->
-                    <h4 style="margin:15px 0 15px 0; font-size:14px; color:#666; border-bottom:1px solid #eee; padding-bottom:5px;">Acesso e Permissões</h4>
+                    <h4 class="section-title">Acesso e Permissões</h4>
 
                     <div style="display:flex; gap:15px">
                         <div class="form-group" style="flex:1">
@@ -185,14 +212,14 @@ $tiposFiltro = ['Admin', 'Funcionario', 'Cliente'];
                     <!-- Reset de Senha (Edição) -->
                     <div id="area-reset-senha" style="display:none; margin-top:10px; padding:15px; background:#f8f9fa; border-radius:8px; border:1px solid #eee;">
                         <label style="font-weight:600; color:#444; margin-bottom:10px; display:block;">Segurança</label>
-                        <button type="button" class="btn-secondary" onclick="GestaoUsuarios.openModalReset()">
+                        <button type="button" class="btn-secondary" id="btn-open-reset">
                             <i class="fas fa-key"></i> Redefinir Senha do Usuário
                         </button>
                     </div>
 
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn-cancel" onclick="GestaoUsuarios.closeModal()">Cancelar</button>
+                    <button type="button" class="btn-cancel" id="btn-cancel-modal">Cancelar</button>
                     <button type="submit" class="btn-save">Salvar</button>
                 </div>
             </form>
@@ -204,7 +231,7 @@ $tiposFiltro = ['Admin', 'Funcionario', 'Cliente'];
         <div class="modal-content" style="max-width: 450px;">
             <div class="modal-header" style="background:#ff9800">
                 <h3><i class="fas fa-lock"></i> Redefinir Senha</h3>
-                <button class="modal-close" onclick="GestaoUsuarios.closeModalReset()">&times;</button>
+                <button class="modal-close" id="btn-close-reset">&times;</button>
             </div>
             <form id="form-reset-senha">
                 <div class="modal-body">
@@ -215,7 +242,7 @@ $tiposFiltro = ['Admin', 'Funcionario', 'Cliente'];
                         <label>Nova Senha</label>
                         <div style="position:relative">
                             <input type="password" id="nova-senha-admin" class="form-control" required>
-                            <i class="fas fa-eye" style="position:absolute; right:10px; top:10px; cursor:pointer; color:#999;" onclick="togglePass('nova-senha-admin')"></i>
+                            <i class="fas fa-eye btn-toggle-pass" data-target="nova-senha-admin" style="position:absolute; right:10px; top:10px; cursor:pointer; color:#999;"></i>
                         </div>
                     </div>
                     
@@ -225,71 +252,18 @@ $tiposFiltro = ['Admin', 'Funcionario', 'Cliente'];
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn-cancel" onclick="GestaoUsuarios.closeModalReset()">Cancelar</button>
+                    <button type="button" class="btn-cancel" id="btn-cancel-reset">Cancelar</button>
                     <button type="submit" class="btn-save" style="background:#ff9800">Alterar Senha</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <script src="js/gestao_usuarios.js"></script>
-    
-    <script>
-        let tipoAtivo = 'all';
-
-        // Função auxiliar para remover acentos e caracteres especiais (pontos, traços, parênteses)
-        function limparTexto(texto) {
-            return texto
-                .toLowerCase()
-                .normalize('NFD').replace(/[\u0300-\u036f]/g, "") // Remove acentos
-                .replace(/[^a-z0-9]/g, ""); // Remove tudo que não for letra ou número
-        }
-
-        function filtrarPorTipo(tipo, btn) {
-            tipoAtivo = tipo;
-            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            filtrarTabelaGlobal();
-        }
-
-        function filtrarTabelaGlobal() {
-            const inputBusca = document.getElementById('input-busca').value;
-            const termoLimpo = limparTexto(inputBusca); // Limpa o que foi digitado
-            
-            const linhas = document.querySelectorAll('#lista-usuarios tr');
-
-            linhas.forEach(linha => {
-                let tipoLinha = linha.getAttribute('data-tipo');
-                
-                // Pega o texto visível da linha e também limpa
-                const textoLinha = limparTexto(linha.innerText);
-                
-                const matchTipo = (tipoAtivo === 'all') || (tipoLinha === tipoAtivo);
-                
-                // Compara os textos "limpos"
-                const matchBusca = (termoLimpo === '') || textoLinha.includes(termoLimpo);
-
-                if (matchTipo && matchBusca) {
-                    linha.style.display = '';
-                } else {
-                    linha.style.display = 'none';
-                }
-            });
-        }
-
-        function limparBusca() {
-            document.getElementById('input-busca').value = '';
-            filtrarTabelaGlobal();
-        }
-
-        function togglePass(id) {
-            const input = document.getElementById(id);
-            if (input.type === "password") {
-                input.type = "text";
-            } else {
-                input.type = "password";
-            }
+    <script nonce="<?php echo $nonce; ?>">
+        if(typeof window.logger === 'undefined') {
+            window.logger = { debug: console.log, info: console.info, warn: console.warn, error: console.error };
         }
     </script>
+    <script src="js/gestao_usuarios.js" nonce="<?php echo $nonce; ?>"></script>
 </body>
 </html>

@@ -1,17 +1,173 @@
 /* css/style_gestao.css */
-/* Versão 4.7 - Ajuste de Espaçamento (Breathing Room) */
+/* Versão 20.6 - Scrollbar Visível para Navegação A-Z */
 
-/* --- Layout Principal --- */
+:root {
+    --color-primary: #ff5722;
+    --color-primary-dark: #f4511e;
+    --color-bg: #f4f6f9;
+    --color-text: #333;
+    --color-gray: #666;
+    --color-border: #ddd;
+    --shadow-sm: 0 2px 10px rgba(0,0,0,0.05);
+    --shadow-md: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* --- CONFIGURAÇÃO GERAL E LAYOUT --- */
+body.page-centered {
+    background-color: var(--color-bg);
+    font-family: 'Poppins', sans-serif;
+    color: var(--color-text);
+    margin: 0;
+    padding: 0;
+}
+
+body.page-centered .principal {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    width: 95% !important;
+    max-width: 1200px !important;
+    padding: 20px;
+    display: block;
+    float: none;
+}
+
+/* --- HEADER DA PÁGINA --- */
+.header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    background: white;
+    padding: 15px 20px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo-icon-page {
+    font-size: 24px;
+    color: var(--color-primary);
+}
+
+.logo-text h1 {
+    margin: 0;
+    font-size: 20px;
+    color: var(--color-text);
+    font-weight: 700;
+}
+
+.logo-subtitle {
+    margin: 0;
+    font-size: 13px;
+    color: var(--color-gray);
+}
+
+/* Botão Fechar/Sair */
+.btn-logout {
+    background: #fff0eb; 
+    color: var(--color-primary);
+    padding: 10px 20px; 
+    border-radius: 50px;
+    border: none; 
+    font-weight: 600; 
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 8px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+.btn-logout:hover { 
+    background: var(--color-primary); 
+    color: white; 
+    transform: translateY(-2px); 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* --- BARRA DE FILTROS (CATEGORIAS E A-Z) --- */
+.category-nav-container {
+    position: sticky;
+    top: 10px;
+    z-index: 80;
+    background: var(--color-bg); 
+    padding: 5px 0;
+    margin-bottom: 20px;
+    border-radius: 12px;
+}
+
+.filters-buttons {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    /* Aumentei o padding inferior para dar espaço à barra de rolagem */
+    padding: 5px 5px 15px 5px; 
+    -webkit-overflow-scrolling: touch;
+    
+    /* Firefox: Barra fina */
+    scrollbar-width: thin; 
+    scrollbar-color: #ccc #f1f1f1;
+}
+
+/* --- ESTILIZAÇÃO DA SCROLLBAR (Chrome, Edge, Safari) --- */
+.filters-buttons::-webkit-scrollbar {
+    height: 8px; /* Altura visível */
+    display: block; /* Força exibição */
+}
+
+.filters-buttons::-webkit-scrollbar-track {
+    background: #f1f1f1; 
+    border-radius: 4px;
+}
+
+.filters-buttons::-webkit-scrollbar-thumb {
+    background: #ccc; /* Cinza suave */
+    border-radius: 4px;
+    transition: background 0.3s;
+}
+
+.filters-buttons::-webkit-scrollbar-thumb:hover {
+    background: var(--color-primary); /* Laranja ao passar o mouse */
+}
+
+.filter-btn {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    color: var(--color-gray);
+    padding: 8px 16px; 
+    border-radius: 20px;
+    font-weight: 500; 
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+    display: flex; align-items: center; gap: 8px; 
+    transition: all 0.2s;
+    flex-shrink: 0; /* Garante que não encolha */
+}
+
+.filter-btn:hover { transform: translateY(-1px); border-color: #ccc; }
+
+.filter-btn.active {
+    background: linear-gradient(135deg, var(--color-primary), #ff8a50);
+    color: white; 
+    border-color: transparent;
+    box-shadow: 0 4px 8px rgba(255, 87, 34, 0.25);
+}
+
+/* --- HEADER DE AÇÕES (BUSCA E BOTÕES) --- */
 .crud-header {
     background: white; 
     padding: 20px;
     border-radius: 12px; 
-    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    box-shadow: var(--shadow-sm);
     display: flex; 
     flex-direction: column; 
     gap: 15px;
-    
-    /* CORREÇÃO AQUI: Devolvi a margem inferior para desgrudar da tabela */
     margin-bottom: 25px; 
 }
 
@@ -29,7 +185,7 @@
     align-items: center;
 }
 
-/* --- Barra de Busca (Com Botão Limpar) --- */
+/* Barra de Busca */
 .search-box {
     position: relative; 
     flex: 1; 
@@ -39,7 +195,7 @@
 .search-box input {
     width: 100%; 
     padding: 10px 35px 10px 40px; 
-    border: 1px solid #ddd; 
+    border: 1px solid var(--color-border); 
     border-radius: 25px;
     background: #f8f9fa; 
     transition: all 0.3s;
@@ -62,20 +218,19 @@
 }
 
 .btn-clear-search {
-    position: absolute;
-    right: 12px;
-    top: 50%;
+    position: absolute; 
+    right: 12px; 
+    top: 50%; 
     transform: translateY(-50%);
-    color: #999;
-    cursor: pointer;
+    color: #999; 
+    cursor: pointer; 
     display: none; 
-    font-size: 14px;
+    font-size: 14px; 
     padding: 5px;
 }
 .btn-clear-search:hover { color: #d32f2f; }
 
-
-/* --- Botões --- */
+/* --- BOTÕES PADRÃO --- */
 .btn-primary {
     background: var(--color-primary); 
     color: white; 
@@ -90,15 +245,15 @@
     transition: transform 0.2s, box-shadow 0.2s;
 }
 .btn-primary:hover {
-    background: #f4511e; 
+    background: var(--color-primary-dark); 
     transform: translateY(-2px);
     box-shadow: 0 6px 12px rgba(255,87,34,0.3);
 }
 
 .btn-secondary {
     background: #fff; 
-    color: #666; 
-    border: 1px solid #ddd;
+    color: var(--color-gray); 
+    border: 1px solid var(--color-border);
     padding: 10px 20px; 
     border-radius: 8px;
     cursor: pointer; 
@@ -109,41 +264,32 @@
 }
 .btn-secondary:hover { background: #f5f5f5; color: #333; border-color: #ccc; }
 
-/* Botão Fechar Página (Header) */
-.btn-logout {
-    background: #fff0eb; 
-    color: var(--color-primary);
-    padding: 10px 20px; 
-    border-radius: 50px;
-    border: none; 
-    font-weight: 600; 
-    font-size: 14px;
-    line-height: 1;
-    cursor: pointer;
-    display: flex; align-items: center; gap: 8px;
-    transition: all 0.3s ease;
-    text-decoration: none;
-}
-.btn-logout:hover { 
-    background: var(--color-primary); 
+.btn-sm-primary {
+    background: var(--color-primary);
     color: white; 
-    transform: translateY(-2px); 
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    border: none; 
+    padding: 6px 12px; 
+    border-radius: 6px;
+    cursor: pointer; 
+    font-weight: 600; 
+    font-size: 12px;
+    display: flex; align-items: center; gap: 6px; 
+    transition: all 0.2s;
 }
+.btn-sm-primary:hover { background: var(--color-primary-dark); transform: translateY(-1px); }
 
-/* --- Tabela de Dados --- */
+/* --- TABELAS --- */
 .data-table-container {
     background: white; 
     border-radius: 12px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.05); 
+    box-shadow: var(--shadow-sm); 
     overflow: hidden;
     overflow-x: auto;
-    /* Margem extra de segurança caso precise */
     margin-bottom: 30px; 
 }
 .data-table { width: 100%; border-collapse: collapse; min-width: 600px; }
 .data-table th, .data-table td { padding: 15px 20px; text-align: left; border-bottom: 1px solid #eee; }
-.data-table th { background: #f8f9fa; color: #666; font-weight: 600; font-size: 13px; text-transform: uppercase; }
+.data-table th { background: #f8f9fa; color: var(--color-gray); font-weight: 600; font-size: 13px; text-transform: uppercase; }
 .data-table tr:hover { background-color: #fafafa; }
 
 .badge { padding: 5px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
@@ -155,7 +301,7 @@
 .btn-edit { color: #2196F3; }
 .btn-delete { color: #F44336; }
 
-/* --- Modais --- */
+/* --- MODAIS --- */
 .modal-overlay {
     position: fixed; top: 0; left: 0; width: 100%; height: 100%;
     background: rgba(0,0,0,0.5); z-index: 2000;
@@ -165,14 +311,26 @@
 .modal-overlay.active { display: flex; }
 
 .modal-content {
-    background: white; width: 90%; max-width: 500px;
-    border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-    animation: slideUp 0.3s ease; overflow: hidden; display: flex; flex-direction: column;
+    background: white; 
+    width: 90%; 
+    max-width: 600px; 
+    border-radius: 16px; 
+    box-shadow: var(--shadow-md);
+    animation: slideUp 0.3s ease; 
+    overflow: hidden; 
+    display: flex; 
+    flex-direction: column;
+    position: relative; 
 }
 
+/* Header do Modal (Laranja) */
 .modal-header {
-    padding: 20px; background: var(--color-primary); color: white;
-    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px; 
+    background: var(--color-primary); 
+    color: white;
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
 }
 .modal-header h3 { margin: 0; font-size: 18px; font-weight: 600; }
 .modal-close { background: none; border: none; color: white; cursor: pointer; font-size: 24px; line-height: 1; opacity: 0.8; }
@@ -183,116 +341,73 @@
 .form-group { margin-bottom: 15px; }
 .form-group label { display: block; margin-bottom: 5px; font-weight: 500; color: #444; font-size: 14px; }
 .form-control {
-    width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;
+    width: 100%; padding: 10px; border: 1px solid var(--color-border); border-radius: 8px;
     font-size: 14px; transition: border-color 0.3s;
 }
 .form-control:focus { border-color: var(--color-primary); outline: none; }
 
-/* --- Tabela de Variações (Modal) --- */
-#tbl-variacoes th { font-size: 12px; color: #666; font-weight: 600; padding-bottom: 5px; }
+.modal-footer { padding: 20px; background: #f8f9fa; display: flex; justify-content: flex-end; gap: 10px; }
+.btn-cancel { background: #e0e0e0; color: #333; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: 500; }
+.btn-save { background: var(--color-primary); color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+.btn-save:hover { background: var(--color-primary-dark); }
+
+@keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+/* --- Tabela de Variações (Dentro do Modal) --- */
+#tbl-variacoes th { font-size: 12px; color: var(--color-gray); font-weight: 600; padding-bottom: 5px; }
 #tbl-variacoes td { padding: 5px 2px; }
 #tbl-variacoes input { font-size: 13px; padding: 6px 10px; }
 #tbl-variacoes .btn-delete { color: #d32f2f; background: #ffebee; border-radius: 4px; padding: 6px; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; }
 #tbl-variacoes .btn-delete:hover { background: #ffcdd2; }
 
-.modal-footer { padding: 20px; background: #f8f9fa; display: flex; justify-content: flex-end; gap: 10px; }
-.btn-cancel { background: #e0e0e0; color: #333; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: 500; }
-.btn-save { background: var(--color-primary); color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: 600; }
-.btn-save:hover { background: #f4511e; }
-
-@keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-
-/* Botão Pequeno Primário */
-.btn-sm-primary {
-    background: var(--color-primary);
-    color: white;
-    border: none;
-    padding: 6px 12px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: 600;
-    font-size: 12px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    transition: all 0.2s;
-    box-shadow: 0 2px 4px rgba(255,87,34,0.2);
-}
-
-.btn-sm-primary:hover {
-    background: #f4511e; 
-    transform: translateY(-1px);
-    box-shadow: 0 4px 8px rgba(255,87,34,0.3);
-}
-
-/* --- BARRA DE FILTROS DE CATEGORIA --- */
-.category-nav-container {
-    position: sticky;
+/* --- LOADING OVERLAY --- */
+.modal-loading-overlay {
+    position: absolute;
     top: 0;
-    z-index: 80;
-    background: #f4f6f9; 
-    padding: 10px 0;
-    
-    /* CORREÇÃO AQUI: Aumentei as margens para desgrudar */
-    margin-top: 20px;     /* Desgruda do Header */
-    margin-bottom: 25px;  /* Desgruda da Barra de Busca */
-    
-    border-radius: 12px;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0 0 16px 16px;
+    font-weight: 600;
+    color: var(--color-primary);
+    backdrop-filter: blur(2px);
 }
 
-.filters-buttons {
+.modal-loading-overlay i {
+    font-size: 40px;
+    margin-bottom: 15px;
+    color: var(--color-primary);
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+/* --- CORREÇÃO Z-INDEX SWEETALERT (CRÍTICO) --- */
+div.swal2-container {
+    z-index: 9999 !important;
+}
+
+/* --- CORREÇÃO PARA O FORMULÁRIO DE CATEGORIA (BOTÕES LADO A LADO) --- */
+#form-grupo div {
     display: flex;
     gap: 10px;
-    overflow-x: auto;
-    padding: 5px 5px 10px 5px;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none; 
-}
-.filters-buttons::-webkit-scrollbar { display: none; }
-
-.filter-btn {
-    background: #fff;
-    border: 1px solid #e0e0e0;
-    color: #666;
-    padding: 8px 16px; 
-    border-radius: 20px;
-    font-weight: 500; 
-    font-size: 13px;
-    cursor: pointer;
-    white-space: nowrap;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.03);
-    display: flex; 
-    align-items: center; 
-    gap: 8px; 
-    transition: all 0.2s;
+    align-items: center;
+    flex-wrap: nowrap;
 }
 
-.filter-btn:hover { transform: translateY(-1px); border-color: #ccc; }
-
-.filter-btn.active {
-    background: linear-gradient(135deg, var(--color-primary), #ff8a50);
-    color: white; 
-    border-color: transparent;
-    box-shadow: 0 4px 8px rgba(255, 87, 34, 0.25);
+#form-grupo input[type="text"] {
+    flex: 1; 
+    min-width: 0; 
 }
 
-/* --- CENTRALIZAÇÃO DE PÁGINA (Sem Sidebar) --- */
-body.page-centered {
-    background-color: #f4f6f9;
-}
-
-body.page-centered .principal {
-    margin-left: auto !important;
-    margin-right: auto !important;
-    width: 95% !important;
-    max-width: 1200px !important;
-    padding: 20px;
-    display: block;
-    float: none;
-}
-
-.logo-icon-page {
-    font-size: 24px;
-    color: var(--color-primary);
-    margin-right: 10px;
+#form-grupo .btn-save,
+#form-grupo .btn-secondary {
+    flex-shrink: 0; 
+    white-space: nowrap; 
 }

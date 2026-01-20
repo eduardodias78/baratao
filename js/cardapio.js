@@ -1,31 +1,28 @@
 /**
  * BARATÃO ASSADOS - CARDÁPIO JS
- * Versão: 14.0 - Estável (Compatível com Layout Padrão)
+ * Versão: 21.3 - Redirecionamento do Cliente para Index após Pedido
  */
 
 "use strict";
 
 const App = (() => {
-    // 1. Estado da Aplicação (Carregado do PHP)
+    // 1. Estado da Aplicação
     const state = {
         cart: [],
+        previousCartLength: 0,
         isCartOpen: false,
         menuData: window.APP_DATA.menu || {},
         userData: window.APP_DATA.user || {},
-        status: window.APP_DATA.status || { isOpen: false, message: 'Fechado' }
+        status: window.APP_DATA.status || { isOpen: false, message: 'Fechado' },
+        payment: { method: null, change: 0 }
     };
 
-    // 2. Configurações (Com Telefone Dinâmico)
+    // 2. Configurações
     const CONFIG = { 
         MIN_QTY: 1, 
         MAX_QTY: 50,
-        // Pega o telefone vindo do PHP (Banco de Dados)
-        STORE_PHONE: (window.APP_DATA.company && window.APP_DATA.company.phone) 
-                     ? window.APP_DATA.company.phone 
-                     : '5500000000000',
-        COMPANY_NAME: (window.APP_DATA.company && window.APP_DATA.company.name)
-                     ? window.APP_DATA.company.name
-                     : 'Cardápio Digital'
+        STORE_PHONE: (window.APP_DATA.company && window.APP_DATA.company.phone) ? window.APP_DATA.company.phone : '5500000000000',
+        COMPANY_NAME: (window.APP_DATA.company && window.APP_DATA.company.name) ? window.APP_DATA.company.name : 'Cardápio Digital'
     };
 
     // 3. Manipulação de Dados
@@ -63,23 +60,20 @@ const App = (() => {
             currentTime: document.getElementById('currentTime'),
             modalAgendamento: document.getElementById('modalAgendamento'),
             scheduleForm: document.getElementById('scheduleForm'),
-            finalizeBtn: document.querySelector('.btn-finalize')
-        },
-
-        init: () => {
-            UI.renderFilters();
-            UI.renderMenu();
-            UI.updateTime();
-            UI.applyServiceStatus();
-            setInterval(UI.updateTime, 60000);
-            
-            // Listeners Globais
-            document.addEventListener('click', Actions.handleClick);
-            document.addEventListener('change', Actions.handleChange);
-            if(UI.els.scheduleForm) UI.els.scheduleForm.addEventListener('submit', Actions.handleScheduleSubmit);
+            finalizeBtn: document.querySelector('.btn-finalize'),
+            paymentSection: document.getElementById('paymentSection'),
+            trocoContainer: document.getElementById('trocoContainer'),
+            valorTrocoInput: document.getElementById('valorTroco')
         },
 
         formatCurrency: (val) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(val),
+
+        formatCurrencyInput: (input) => {
+            let value = input.value.replace(/\D/g, ''); 
+            if (value === '') return;
+            value = (parseFloat(value) / 100).toFixed(2); 
+            input.value = value.replace('.', ','); 
+        },
 
         updateTime: () => {
             const now = new Date();
@@ -146,6 +140,7 @@ const App = (() => {
             const items = state.cart;
             const totals = Data.getCartTotals();
             let html = '';
+            
             if (items.length === 0) {
                 html = `<div class="empty-cart" style="text-align:center; padding:20px; color:#999;"><i class="fas fa-shopping-basket" style="font-size:40px; margin-bottom:10px;"></i><p>Sua sacola está vazia</p></div>`;
             } else {
@@ -153,18 +148,37 @@ const App = (() => {
                     html += `<div class="cart-item"><div class="item-info"><h4>${item.name}</h4><span class="item-meta">${item.optionDesc}</span><div class="item-price">${UI.formatCurrency(item.price * item.qty)}</div></div><div class="item-actions"><button class="btn-remove-item" data-action="remove-item" data-index="${index}"><i class="fas fa-trash"></i></button><div class="quantity-controls" style="transform:scale(0.8);"><span class="quantity">x${item.qty}</span></div></div></div>`;
                 });
             }
+            
             UI.els.cartItems.innerHTML = html;
             UI.els.cartTotal.textContent = UI.formatCurrency(totals.total);
             UI.els.mobileItemCount.textContent = `${totals.count} itens`;
             UI.els.mobileTotal.textContent = UI.formatCurrency(totals.total);
+            
             if (totals.count > 0) UI.els.cartBottomBar.classList.add('visible');
             else UI.els.cartBottomBar.classList.remove('visible');
+
+            if (state.cart.length > state.previousCartLength) {
+                setTimeout(() => {
+                    UI.els.cartItems.scrollTop = UI.els.cartItems.scrollHeight;
+                    const cartContent = document.querySelector('.cart-content');
+                    if(cartContent) cartContent.scrollTop = cartContent.scrollHeight;
+                }, 100);
+            }
+            state.previousCartLength = state.cart.length;
         },
 
         toggleCart: () => {
             state.isCartOpen = !state.isCartOpen;
             UI.els.cartSection.classList.toggle('visible', state.isCartOpen);
             document.body.style.overflow = state.isCartOpen ? 'hidden' : '';
+            
+            if(state.isCartOpen) {
+                setTimeout(() => {
+                    UI.els.cartItems.scrollTop = UI.els.cartItems.scrollHeight;
+                    const cartContent = document.querySelector('.cart-content');
+                    if(cartContent) cartContent.scrollTop = cartContent.scrollHeight;
+                }, 150);
+            }
         },
 
         toggleModal: (show) => {
@@ -183,11 +197,23 @@ const App = (() => {
             setTimeout(() => { notif.classList.add('notification--removing'); setTimeout(() => notif.remove(), 300); }, 3000);
         },
 
-        // --- WHATSAPP SEGURO COM LINK (WHITE LABEL) ---
+        showAlert: (title, text, icon) => {
+            if(document.activeElement) document.activeElement.blur();
+            Swal.fire({
+                title: title,
+                text: text,
+                icon: icon,
+                confirmButtonColor: '#ff5722',
+                customClass: { container: 'swal-mobile-container' },
+                didOpen: () => {
+                    const container = document.querySelector('.swal2-container');
+                    if(container) container.style.zIndex = '999999';
+                }
+            });
+        },
+
         sendToWhatsApp: (orderId, clientData, orderDetails) => {
             if (!clientData || !clientData.nome) return;
-
-            // Gera o link do comprovante baseado na URL atual
             const currentUrl = window.location.href;
             const baseUrl = currentUrl.substring(0, currentUrl.lastIndexOf('/'));
             const receiptLink = `${baseUrl}/comprovante.php?id=${orderId}`;
@@ -199,8 +225,6 @@ const App = (() => {
             text += `(O comprovante contém endereço, itens e detalhes)`;
 
             const encodedMsg = encodeURIComponent(text);
-            
-            // Usa o telefone dinâmico
             const url = `https://wa.me/${CONFIG.STORE_PHONE}?text=${encodedMsg}`;
 
             if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
@@ -281,6 +305,19 @@ const App = (() => {
             }
         },
 
+        handlePaymentChange: (e) => {
+            state.payment.method = e.target.value;
+            if (UI.els.trocoContainer) {
+                UI.els.trocoContainer.style.display = (e.target.value === 'Dinheiro') ? 'block' : 'none';
+                if (e.target.value !== 'Dinheiro') {
+                    UI.els.valorTrocoInput.value = '';
+                    state.payment.change = 0;
+                } else {
+                    if(window.innerWidth > 768) UI.els.valorTrocoInput.focus();
+                }
+            }
+        },
+
         addToCart: (prodId) => {
             const qty = parseInt(document.getElementById(`qty-${prodId}`).value);
             const varId = document.querySelector(`.weight-selector[data-prod-id="${prodId}"]`).value;
@@ -297,15 +334,35 @@ const App = (() => {
         },
 
         handleFinalizeNow: () => {
-            // CORREÇÃO DE FUSO HORÁRIO:
-            // Cria a data baseada no horário local do navegador, não UTC
+            if (state.status.isOpen && UI.els.paymentSection) {
+                if (!state.payment.method) {
+                    return UI.showAlert('Atenção', 'Selecione uma forma de pagamento!', 'warning');
+                }
+                
+                if (state.payment.method === 'Dinheiro') {
+                    let trocoVal = UI.els.valorTrocoInput.value;
+                    trocoVal = trocoVal.replace('R$', '').trim();
+                    trocoVal = trocoVal.replace(/\./g, ''); 
+                    trocoVal = trocoVal.replace(',', '.');  
+                    
+                    const valorTrocoNumerico = parseFloat(trocoVal);
+                    const totals = Data.getCartTotals();
+
+                    if (trocoVal && !isNaN(valorTrocoNumerico) && valorTrocoNumerico > 0) {
+                        if (valorTrocoNumerico < totals.total) {
+                             return UI.showAlert('Atenção', `O valor para troco (R$ ${UI.formatCurrency(valorTrocoNumerico)}) é menor que o total do pedido (R$ ${UI.formatCurrency(totals.total)})!`, 'warning');
+                        }
+                        state.payment.change = valorTrocoNumerico;
+                    } else {
+                        state.payment.change = 0;
+                    }
+                }
+            }
+
             const now = new Date();
-            
-            // Ajusta para o formato YYYY-MM-DD localmente
             const year = now.getFullYear();
-            const month = String(now.getMonth() + 1).padStart(2, '0'); // Mês começa em 0
+            const month = String(now.getMonth() + 1).padStart(2, '0');
             const day = String(now.getDate()).padStart(2, '0');
-            
             const today = `${year}-${month}-${day}`;
             const time = now.toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'});
             
@@ -314,34 +371,111 @@ const App = (() => {
 
         sendOrderToBackend: async (date, time, isScheduled) => {
             const totals = Data.getCartTotals();
-            const payload = { cart: state.cart, totals, date, time, is_scheduled: isScheduled, csrf_token: state.userData.csrfToken };
+            const payload = { 
+                cart: state.cart, 
+                totals, 
+                date, 
+                time, 
+                is_scheduled: isScheduled, 
+                csrf_token: state.userData.csrfToken,
+                metodo_pagamento: state.payment.method || 'Não Informado',
+                troco_para: state.payment.change
+            };
+
             const btnSelector = isScheduled ? '.btn-schedule-confirm' : '.btn-finalize';
             const submitBtn = document.querySelector(btnSelector);
             const originalText = submitBtn ? submitBtn.innerHTML : '';
             
             try {
                 if(submitBtn) { submitBtn.disabled = true; submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processando...'; }
-                const response = await fetch('salvar_pedido.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+                const response = await fetch('api/salvar_pedido.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
                 const result = await response.json();
                 
                 if (result.success) {
-                    UI.showNotification(`Pedido #${result.orderId} realizado com sucesso!`, 'success');
-                    if (result.clientData) {
-                        UI.sendToWhatsApp(result.orderId, result.clientData, result.orderDetails);
-                    }
-                    state.cart = []; UI.renderCart();
-                    if(isScheduled) UI.toggleModal(false);
-                    UI.toggleCart();
+                    Swal.fire({
+                        title: 'Pedido Realizado!',
+                        text: `Pedido #${result.orderId} confirmado com sucesso.`,
+                        icon: 'success',
+                        timer: 2000,
+                        showConfirmButton: false,
+                        customClass: { container: 'swal-mobile-container' },
+                        didOpen: () => {
+                             const container = document.querySelector('.swal2-container');
+                             if(container) container.style.zIndex = '999999';
+                        }
+                    }).then(() => {
+                        const userType = state.userData.type || 'Cliente';
+                        
+                        if (userType === 'Funcionario' || userType === 'Admin') {
+                            window.open(`comprovante.php?id=${result.orderId}`, '_blank');
+                        } else {
+                            if (!result.whatsappSent && result.clientData) {
+                                UI.sendToWhatsApp(result.orderId, result.clientData, result.orderDetails);
+                            } else if (result.whatsappSent) {
+                                UI.showNotification('Pedido enviado para a loja!', 'success');
+                            }
+                        }
+
+                        // Limpeza da UI
+                        state.cart = []; 
+                        state.payment = { method: null, change: 0 };
+                        UI.renderCart();
+                        
+                        if(UI.els.paymentSection) {
+                            document.querySelectorAll('.payment-radio').forEach(r => r.checked = false);
+                            UI.els.trocoContainer.style.display = 'none';
+                            UI.els.valorTrocoInput.value = '';
+                        }
+
+                        if(isScheduled) UI.toggleModal(false);
+                        UI.toggleCart();
+
+                        // --- REDIRECIONAMENTO NOVO ---
+                        // Se for cliente, redireciona para index.php após 1.5s
+                        if (userType !== 'Funcionario' && userType !== 'Admin') {
+                            setTimeout(() => {
+                                window.location.href = 'index.php';
+                            }, 1500);
+                        }
+                    });
+
                 } else throw new Error(result.message);
             } catch (error) {
-                console.error('Erro:', error); UI.showNotification('Erro: ' + error.message, 'error');
+                console.error('Erro:', error); 
+                UI.showAlert('Erro', error.message, 'error');
             } finally {
                 if(submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = originalText; }
             }
         }
     };
 
-    return { init: UI.init };
+    const initApp = () => {
+        UI.renderFilters();
+        UI.renderMenu();
+        UI.updateTime();
+        UI.applyServiceStatus();
+        setInterval(UI.updateTime, 60000);
+        
+        document.addEventListener('click', Actions.handleClick);
+        document.addEventListener('change', Actions.handleChange);
+        if(UI.els.scheduleForm) UI.els.scheduleForm.addEventListener('submit', Actions.handleScheduleSubmit);
+        
+        if (UI.els.cartSection) {
+            UI.els.cartSection.addEventListener('change', (e) => {
+                if (e.target.name === 'metodo_pagamento') {
+                    Actions.handlePaymentChange(e);
+                }
+            });
+        }
+
+        if (UI.els.valorTrocoInput) {
+            UI.els.valorTrocoInput.addEventListener('input', function(e) {
+                UI.formatCurrencyInput(this);
+            });
+        }
+    };
+
+    return { init: initApp };
 })();
 
 document.addEventListener('DOMContentLoaded', App.init);

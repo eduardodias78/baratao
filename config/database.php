@@ -1,6 +1,7 @@
 <?php
 /**
  * BARATÃO ASSADOS - CONFIGURAÇÃO DE CONEXÃO COM O BANCO DE DADOS
+ * Versão: 20.0 - Com Correção de Timezone (-03:00)
  *
  * Este arquivo é responsável por estabelecer e gerenciar a conexão com o banco de dados.
  * Ele define as credenciais, inicializa a sessão PHP, inclui o logger e fornece funções
@@ -71,6 +72,12 @@ function conectarBanco(): ?PDO {
 
     try {
         $pdo = new PDO($dsn, DB_USER, DB_PASS, $options);
+        
+        // --- CORREÇÃO CRÍTICA DE TIMEZONE ---
+        // Força o MySQL a trabalhar no horário de Brasília (-03:00)
+        // Isso resolve divergências entre horário do servidor e horário local
+        $pdo->exec("SET time_zone = '-03:00'");
+        
         Logger::info('[DATABASE] Conexão com o banco de dados estabelecida com sucesso.');
         return $pdo;
     } catch (PDOException $e) {
@@ -101,6 +108,10 @@ function testarConexaoBanco(): bool {
 
     try {
         $testPdo = new PDO($dsn, DB_USER, DB_PASS, $options);
+        
+        // Também aplica o timezone no teste para garantir consistência
+        $testPdo->exec("SET time_zone = '-03:00'");
+        
         $testPdo->query('SELECT 1'); // Executa uma consulta simples para testar
         Logger::info('[DATABASE] Teste de conexão com o banco de dados bem-sucedido.');
         $testPdo = null; // Fecha a conexão de teste
